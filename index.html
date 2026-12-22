@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8fbff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="School Time Table" />
+  <title>School Time Table</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <style>
+    :root {
+      --bg-base: #f8fbff;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.98);
+      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #0284c7;
+      --amber: #d97706;
+      --esewa: #60bb46;
+      --esewa-dark: #4e9d38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 45%, #e0f2fe 100%);
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 42vw; height: 42vw;
+      background: radial-gradient(circle, #a7f3d0 0%, rgba(167, 243, 208, 0) 70%);
+      top: -12vw; left: -10vw;
+    }
+    .orb-2 {
+      width: 38vw; height: 38vw;
+      background: radial-gradient(circle, #bae6fd 0%, rgba(186, 230, 253, 0) 70%);
+      bottom: -10vw; right: -8vw;
+    }
+    .orb-3 {
+      width: 28vw; height: 28vw;
+      background: radial-gradient(circle, #ddd6fe 0%, rgba(221, 214, 254, 0) 70%);
+      top: 35%; right: 25%;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 14px 8px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 16px;
+    }
+
+    /* Header: Centered "School Time Table" without school name */
+    .header {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-align: center;
+      grid-column: 2;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: clamp(0.66rem, 0.85vw, 0.76rem);
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: clamp(0.62rem, 0.78vw, 0.72rem);
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-secondary);
+    }
+
+    .pill-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 6px var(--emerald-bright);
+    }
+
+    .pill.offline {
+      background: rgba(254, 243, 199, 0.88);
+      color: #92400e;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .pill.offline .pill-dot { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+    .pill.visits { color: var(--sky); }
+
+    .clock-box { text-align: right; flex-shrink: 0; }
+    .clock-time {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: clamp(0.88rem, 1.3vw, 1.12rem);
+      font-weight: 700;
+      color: var(--sky);
+    }
+    .clock-date {
+      font-size: clamp(0.64rem, 0.82vw, 0.74rem);
+      color: var(--text-secondary);
+    }
+    .time-format-toggle { display:inline-flex; gap:3px; padding:3px; border:1px solid rgba(148,163,184,.35); border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 2px 8px rgba(15,23,42,.05); }
+    .time-format-btn { min-height:34px; padding:6px 11px; border:0; border-radius:999px; background:transparent; color:#475569; font-size:.76rem; font-weight:800; cursor:pointer; white-space:nowrap; }
+    .time-format-btn.active { background:linear-gradient(135deg,#059669,#0d9488); color:white; box-shadow:0 2px 7px rgba(5,150,105,.22); }
+    .time-format-btn:focus-visible { outline:2px solid #0284c7; outline-offset:2px; }
+    @media (max-width:640px) { .time-format-group { width:100%; justify-content:flex-end; } }
+
+
+    .analog-clock-box { display:flex; align-items:center; gap:9px; }
+    .analog-clock { width:54px; height:54px; border-radius:50%; position:relative; flex:0 0 54px;
+      background:rgba(255,255,255,.96); border:2px solid rgba(2,132,199,.25);
+      box-shadow:0 4px 14px rgba(15,23,42,.12), inset 0 0 0 2px rgba(16,185,129,.10); }
+    .clock-number { position:absolute; font-size:7px; font-weight:800; color:#334155; line-height:1; }
+    .n12 { top:4px; left:50%; transform:translateX(-50%); } .n3 { right:5px; top:50%; transform:translateY(-50%); }
+    .n6 { bottom:4px; left:50%; transform:translateX(-50%); } .n9 { left:5px; top:50%; transform:translateY(-50%); }
+    .clock-hand { position:absolute; left:50%; bottom:50%; transform-origin:50% 100%; border-radius:5px; z-index:2; }
+    .hour-hand { width:3px; height:14px; background:#0f172a; margin-left:-1.5px; }
+    .minute-hand { width:2px; height:19px; background:#0284c7; margin-left:-1px; }
+    .second-hand { width:1px; height:21px; background:#ef4444; margin-left:-.5px; }
+    .clock-pin { position:absolute; width:5px; height:5px; background:#0f172a; border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); z-index:3; }
+    .locate-field select { width:100%; min-height:42px; padding:9px 10px; border-radius:10px; border:1px solid #cbd5e1; background:rgba(255,255,255,.94); font-size:.88rem; color:var(--text-primary); }
+    .locate-field select:focus { outline:2px solid rgba(16,185,129,.22); border-color:var(--emerald-bright); }
+
+    /* Class & Section Selector Bar */
+    .selector-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 14px;
+    }
+
+    .selector-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sel-label {
+      font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toggle-pills {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: clamp(0.68rem, 0.82vw, 0.76rem);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn.active {
+      background: var(--emerald-bright);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .action-btn {
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: clamp(0.68rem, 0.82vw, 0.76rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-primary);
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Active Period Spotlight Card */
+    .spotlight {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12), 0 10px 28px rgba(16, 185, 129, 0.18);
+      animation: cardGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12), 0 8px 24px rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22), 0 12px 34px rgba(16, 185, 129, 0.3); border-color: rgba(16, 185, 129, 0.9); }
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .active-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .live-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px var(--emerald-bright);
+      flex-shrink: 0;
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.72; }
+    }
+
+    .active-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      flex-shrink: 0;
+    }
+
+    .active-name {
+      font-size: clamp(1rem, 1.75vw, 1.38rem);
+      font-weight: 800;
+      color: var(--emerald);
+      text-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .active-center-assignment {
+      font-size: clamp(0.8rem, 1.15vw, 1.02rem);
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .spotlight-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(0.72rem, 0.95vw, 0.86rem);
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .meta-remaining { font-weight: 700; color: var(--amber); }
+    .meta-next { color: var(--text-secondary); font-style: italic; }
+
+    .progress-track {
+      margin-top: 6px;
+      height: 7px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399, #0ea5e9);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      transition: width 0.5s ease;
+    }
+
+    /* Main Content Views */
+    .view-container { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+
+    /* Adaptive Zero-Scroll Timetable Grid */
+    .grid-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 7px;
+    }
+
+    .slot-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 13px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .slot-card.done { opacity: 0.62; background: rgba(248, 250, 252, 0.56); }
+    .slot-card.running {
+      background: rgba(236, 253, 245, 0.92);
+      border: 1.5px solid var(--emerald-bright);
+      animation: tileGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes tileGlow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2), 0 6px 20px rgba(16, 185, 129, 0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35), 0 10px 28px rgba(16, 185, 129, 0.42); }
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slot-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .slot-name {
+      font-size: clamp(0.74rem, 0.92vw, 0.88rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .slot-card.running .slot-name { color: #065f46; }
+
+    /* Centered big logo for Short Break, Lunch Break, Dispersal */
+    .slot-center-logo {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 2px 0;
+    }
+
+    .slot-center-logo svg {
+      width: clamp(28px, 3.4vw, 40px);
+      height: clamp(28px, 3.4vw, 40px);
+    }
+
+    .slot-center-caption {
+      font-size: clamp(0.62rem, 0.78vw, 0.72rem);
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Centered Subject & Teacher Name for Periods / CT Period */
+    .slot-center-assignment {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3px 4px;
+      gap: 2px;
+    }
+
+    .slot-subject-center {
+      font-size: clamp(0.8rem, 1.05vw, 0.98rem);
+      font-weight: 800;
+      color: #0369a1;
+      line-height: 1.15;
+    }
+
+    .slot-teacher-center {
+      font-size: clamp(0.68rem, 0.86vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.15;
+    }
+
+    .slot-ct-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #065f46;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-bottom: 1px;
+    }
+
+    .badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .badge-upcoming { background: rgba(2, 132, 199, 0.1); color: #0369a1; }
+    .badge-done { background: rgba(100, 116, 139, 0.14); color: #475569; }
+    .badge-running { background: var(--emerald-bright); color: #ffffff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
+
+    .slot-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(0.64rem, 0.8vw, 0.74rem);
+      color: var(--text-secondary);
+      margin: 2px 0;
+    }
+    .slot-pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--emerald); }
+    .slot-card.done .slot-pct, .slot-card.upcoming .slot-pct { color: var(--text-muted); }
+
+    .slot-bar-track {
+      height: 4px; width: 100%;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 999px; overflow: hidden;
+    }
+    .slot-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: rgba(100, 116, 139, 0.45);
+      transition: width 0.5s ease;
+    }
+    .slot-card.running .slot-bar-fill {
+      background: linear-gradient(90deg, #10b981, #0ea5e9);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+    }
+
+    /* Admin Creator View */
+    .admin-page {
+      flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+      padding: 12px 16px; gap: 10px; overflow: hidden;
+    }
+    .admin-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .admin-header h2 { font-size: clamp(0.95rem, 1.3vw, 1.15rem); color: #0f172a; }
+    .admin-header p { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .admin-grid {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px; padding-right: 4px;
+    }
+
+    .admin-row {
+      background: rgba(255, 255, 255, 0.8); border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .admin-row-title { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: #065f46; }
+    .admin-row-time { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+    .admin-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .admin-inputs input {
+      width: 100%; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.78rem; color: var(--text-primary); outline: none;
+    }
+    .admin-inputs input:focus { border-color: var(--emerald-bright); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18); }
+
+    .admin-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .save-msg { margin-right: auto; font-size: 0.78rem; font-weight: 700; color: var(--emerald); }
+
+    /* Footer */
+    .footer {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; font-size: clamp(0.66rem, 0.82vw, 0.76rem);
+      color: var(--text-secondary); padding: 6px 14px; font-weight: 600;
+    }
+    .footer-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .offline-note { font-size: clamp(0.62rem, 0.76vw, 0.7rem); color: var(--text-muted); font-weight: 500; }
+
+    .esewa-trigger {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--esewa), #4ade80);
+      color: #052e16; border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 5px 12px; border-radius: 999px; font-size: clamp(0.66rem, 0.8vw, 0.74rem);
+      font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(96, 187, 70, 0.28);
+    }
+    .esewa-trigger:hover { background: var(--esewa-dark); color: #fff; }
+
+    /* Modals (eSewa + Admin Login) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      border-radius: 20px; max-width: 390px; width: 100%; padding: 20px; text-align: center;
+      max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .modal h2 { font-size: 1.15rem; color: #166534; margin-bottom: 4px; }
+    .modal h2 .heading-strong { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.02em; }
+    .modal p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; }
+
+    .tier-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tier-btn {
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #065f46; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .tier-btn.active, .tier-btn:hover { background: var(--esewa); color: #fff; border-color: var(--esewa); }
+
+    .qr-box {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 10px; margin: 0 auto 8px; width: min(220px, 100%, 34dvh);
+    }
+    .qr-box img { width: 100%; height: auto; display: block; border-radius: 8px; image-rendering: pixelated; }
+    .qr-amount { font-size: 0.95rem; font-weight: 800; color: #166534; margin-bottom: 10px; }
+    .contribute-btn {
+      display: block; width: 100%; margin: 0 0 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--esewa), #4ade80); color: #052e16;
+      padding: 11px 14px; border-radius: 12px; font-size: 0.95rem; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(96, 187, 70, 0.35);
+    }
+    .contribute-btn:hover { background: var(--esewa-dark); color: #fff; }
+
+    .esewa-id-row {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Consolas', monospace; font-size: 0.92rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .copy-btn {
+      background: var(--esewa); color: #052e16; border: none;
+      padding: 5px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .modal-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
+      font-size: 0.9rem; margin-bottom: 10px; outline: none;
+    }
+    .modal-input:focus { border-color: var(--emerald-bright); }
+    .modal-toast { min-height: 18px; font-size: 0.78rem; font-weight: 600; color: var(--emerald); margin-bottom: 8px; }
+    .modal-error { min-height: 18px; font-size: 0.78rem; font-weight: 700; color: #dc2626; margin-bottom: 8px; }
+    .close-btn {
+      background: transparent; border: 1px solid #cbd5e1; color: var(--text-secondary);
+      padding: 6px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .header { grid-template-columns: 1fr auto; }
+      .header-left { display: none; }
+      .brand { grid-column: 1; text-align: left; }
+      .grid-wrap { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 6px 8px; gap: 5px; }
+      .grid-wrap { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+      .slot-card { padding: 6px 8px; }
+      .footer { justify-content: center; text-align: center; }
+    }
+
+    /* ===== Enhanced glass look (visual only, layout unchanged) ===== */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.40);
+      --glass-bg-strong: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 10px 36px rgba(31, 60, 120, 0.12);
+    }
+    .orb { opacity: 0.9; }
+    .glass {
+      background-color: var(--glass-bg);
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0.28) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1.5px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.35);
+    }
+    .spotlight {
+      background-color: var(--glass-bg-strong);
+      border: 1.5px solid rgba(16, 185, 129, 0.6);
+    }
+    .slot-card {
+      background-color: rgba(255, 255, 255, 0.36);
+      background-image: linear-gradient(145deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 60%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 6px 20px rgba(31, 60, 120, 0.07), inset 0 1.5px 0 rgba(255,255,255,0.9);
+    }
+    .slot-card.done { background-color: rgba(255, 255, 255, 0.24); }
+    .slot-card.running {
+      background-color: rgba(209, 250, 229, 0.55);
+      background-image: linear-gradient(145deg, rgba(255,255,255,0.6) 0%, rgba(167,243,208,0.25) 100%);
+    }
+    .pill, .toggle-pills {
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(14px) saturate(170%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .btn-primary, .esewa-trigger { box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(255,255,255,0.55); }
+    .esewa-trigger { box-shadow: 0 6px 16px rgba(96, 187, 70, 0.3), inset 0 1px 0 rgba(255,255,255,0.6); }
+    .modal-backdrop { background: rgba(30, 50, 90, 0.28); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+    .modal {
+      background-color: rgba(255, 255, 255, 0.52);
+      background-image: linear-gradient(145deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.12) 60%, rgba(255,255,255,0.35) 100%);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(31, 60, 120, 0.25), inset 0 1.5px 0 rgba(255,255,255,0.95);
+    }
+    .tier-btn {
+      background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(96, 187, 70, 0.45);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .tier-btn.active, .tier-btn:hover { background: rgba(96, 187, 70, 0.92); }
+    .qr-box {
+      background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: 0 10px 28px rgba(31, 60, 120, 0.14), inset 0 1px 0 #fff;
+      width: min(240px, 100%, 31dvh);
+    }
+    .qr-box img { image-rendering: auto; }
+    .esewa-id-row, .modal-input {
+      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .contribute-btn { box-shadow: 0 8px 20px rgba(96, 187, 70, 0.38), inset 0 1px 0 rgba(255,255,255,0.6); }
+
+    /* ===== About button + modal ===== */
+    .footer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .about-trigger {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.55); color: #0c4a6e;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 5px 12px; border-radius: 999px; font-size: clamp(0.66rem, 0.8vw, 0.74rem);
+      font-weight: 700; cursor: pointer;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .about-trigger:hover { background: rgba(2, 132, 199, 0.9); color: #fff; }
+    .about-modal { max-width: 440px; text-align: left; }
+    .about-modal h2 { text-align: center; }
+    .about-tag { text-align: center; font-size: 0.8rem; font-weight: 800; color: #0369a1; margin-bottom: 10px; }
+    .about-body { max-height: 46dvh; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; overscroll-behavior: contain; }
+    .about-body h3 { font-size: 0.85rem; color: #065f46; margin: 10px 0 4px; }
+    .about-body p, .modal .about-body p { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 6px; text-align: left; }
+    .about-body ul { padding-left: 18px; margin-bottom: 4px; }
+    .about-body li { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+    .about-thanks { font-weight: 800; color: #166534 !important; text-align: center !important; margin-top: 8px !important; }
+    .about-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    .refresh-icon { display: inline-block; font-size: 1.05em; line-height: 1; }
+    .refresh-trigger.refreshing .refresh-icon { animation: refresh-spin 0.8s linear infinite; }
+    .refresh-trigger:disabled { opacity: 0.8; cursor: progress; }
+    @keyframes refresh-spin { to { transform: rotate(360deg); } }
+
+    /* Brand icon */
+    .brand-icon { width: 1.35em; height: 1.35em; border-radius: 24%; vertical-align: -0.28em; margin-right: 8px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28); }
+
+    /* Locate Teacher view */
+    .locate-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 12px 16px; gap: 12px; overflow-y: auto; }
+    .locate-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end; }
+    .locate-field { display: flex; flex-direction: column; gap: 4px; }
+    .locate-field label { font-size: 0.74rem; font-weight: 700; color: #065f46; }
+    .locate-field input {
+      width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; font-size: 0.85rem; color: var(--text-primary); outline: none;
+    }
+    .locate-field input:focus { border-color: var(--emerald-bright); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18); }
+    .locate-result { min-height: 90px; display: flex; flex-direction: column; gap: 8px; }
+    .locate-card {
+      background: rgba(255, 255, 255, 0.85); border: 1px solid #a7f3d0; border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .locate-card .lc-main { font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 800; color: #065f46; }
+    .locate-card .lc-sub { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; }
+    .locate-card.leisure { border-color: #fcd34d; background: rgba(255, 251, 235, 0.92); }
+    .locate-card.leisure .lc-main { color: #b45309; }
+    .locate-card.info { border-color: #cbd5e1; }
+    .locate-card.info .lc-main { color: #334155; }
+    .locate-now { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+
+    /* Mobile-first readability and adaptive timetable layout */
+    .app-shell { min-height:100svh; height:auto; overflow:visible; }
+    body { min-height:100%; height:auto; overflow-x:hidden; overflow-y:auto; }
+    .header { grid-template-columns:minmax(64px,auto) 1fr minmax(0,auto); align-items:center; min-height:88px; }
+    .header-left { display:flex; align-items:center; justify-content:flex-start; gap:8px; min-width:0; }
+    .analog-clock-box { flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+    .analog-clock { width:62px; height:62px; flex-basis:62px; }
+    .clock-date { text-align:center; font-size:clamp(.58rem,1.8vw,.72rem); line-height:1.2; white-space:normal; }
+    .header-status { display:flex; flex-direction:column; gap:4px; }
+    .brand { grid-column:2; text-align:center; min-width:0; }
+    .brand h1 { display:flex; justify-content:center; align-items:center; gap:5px; font-size:clamp(1rem,4vw,1.5rem); white-space:nowrap; }
+    .brand-icon { margin-right:0; flex:0 0 auto; }
+    .header-right { min-width:0; }
+    .selector-bar { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7px 10px; }
+    .selector-group { min-width:0; flex-wrap:nowrap; }
+    .selector-group .toggle-pills { min-width:0; flex-wrap:wrap; margin-bottom:0; }
+    .time-format-group { justify-content:flex-end; }
+    .time-format-group .sel-label { display:none; }
+    .time-format-btn { min-height:27px; padding:3px 8px; font-size:.66rem; }
+    .time-format-toggle { gap:2px; padding:2px; }
+    .action-btn { min-height:36px; padding:7px 10px; font-size:.74rem; white-space:nowrap; }
+    .slot-grid, .grid-wrap { align-items:stretch; }
+    .slot-card { min-width:0; min-height:112px; padding:9px 10px; }
+    .slot-name { font-size:clamp(.78rem,2.5vw,.92rem); line-height:1.2; overflow-wrap:anywhere; }
+    .slot-time, .slot-range, .slot-card .time-range { font-size:clamp(.72rem,2.2vw,.86rem); }
+    .slot-center-caption { font-size:.68rem; line-height:1.2; }
+    @media (max-width:640px) {
+      .app-shell { padding:7px 8px 16px; gap:7px; }
+      .header { grid-template-columns:68px minmax(0,1fr); padding:7px 9px; gap:6px; }
+      .header-left { grid-row:1; grid-column:1; flex-direction:column; gap:4px; }
+      .header-status { display:none; }
+      .brand { grid-row:1; grid-column:2; text-align:center; }
+      .brand h1 { white-space:normal; font-size:clamp(1rem,5vw,1.28rem); }
+      .brand p { font-size:.62rem; }
+      .header-right { display:none; }
+      .analog-clock { width:58px; height:58px; flex-basis:58px; }
+      .selector-bar { grid-template-columns:1fr 1fr; padding:8px; gap:7px; }
+      .selector-group { gap:4px; }
+      .sel-label { font-size:.62rem; }
+      .toggle-pills button, .toggle-pills .toggle-btn { min-height:34px; padding:6px 9px; font-size:.76rem; }
+      #locate-teacher-btn, #edit-periods-btn { width:100%; justify-content:center; }
+      .time-format-group { grid-column:2; justify-content:flex-end; }
+      .grid-wrap { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .slot-card { min-height:118px; padding:9px 8px; }
+      .slot-center-logo svg { width:27px; height:27px; }
+      .slot-center-caption { font-size:.62rem; }
+      #spotlight-section { padding:10px; }
+      .active-name { font-size:.9rem; }
+      .footer { padding-bottom:10px; }
+    }
+    /* Landscape phones: preserve readable cards and allow normal vertical scrolling. */
+    @media (max-height:520px) and (orientation:landscape) {
+      .app-shell { height:auto !important; min-height:100svh; overflow:visible !important; }
+      body { height:auto !important; overflow-y:auto !important; }
+      .header { min-height:68px; padding:5px 10px; }
+      .analog-clock { width:48px; height:48px; flex-basis:48px; }
+      .clock-date { font-size:.58rem; }
+      .selector-bar { position:relative; }
+      .grid-wrap { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .slot-card { min-height:112px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="app-shell">
+    <!-- Header with centered "School Time Table" (school name removed) -->
+    <header class="header glass">
+      <div class="header-left">
+        <div class="clock-box analog-clock-box">
+          <div class="analog-clock" role="img" aria-label="Live analog clock">
+            <span class="clock-number n12">12</span><span class="clock-number n3">3</span>
+            <span class="clock-number n6">6</span><span class="clock-number n9">9</span>
+            <span id="clock-hour-hand" class="clock-hand hour-hand"></span>
+            <span id="clock-minute-hand" class="clock-hand minute-hand"></span>
+            <span id="clock-second-hand" class="clock-hand second-hand"></span>
+            <span class="clock-pin"></span>
+          </div>
+          <div id="clock-date" class="clock-date">Loading date...</div>
+        </div>
+        <div class="header-status">
+        <div id="net-pill" class="pill">
+          <span class="pill-dot"></span>
+          <span id="net-text">Online</span>
+        </div>
+        <div class="pill visits" title="Total visits recorded">
+          <span>Visits: <strong id="visit-count">...</strong></span>
+        </div>
+        </div>
+      </div>
+
+      <div class="brand">
+        <h1><img class="brand-icon" src="icon-192.png" alt="" width="32" height="32" />School Time Table</h1>
+        <p>Grade IX–XII &bull; School Session 2026–27</p>
+      </div>
+
+      <div class="header-right"></div>
+    </header>
+
+    <!-- Class & Section Selector Toggle Bar -->
+    <section class="selector-bar glass" aria-label="Class and Section Selector">
+      <div class="selector-group">
+        <span class="sel-label">Class:</span>
+        <div id="class-toggles" class="toggle-pills"></div>
+      </div>
+
+      <div class="selector-group">
+        <span class="sel-label">Section:</span>
+        <div id="section-toggles" class="toggle-pills"></div>
+      </div>
+
+      <div class="selector-group">
+        <button type="button" id="locate-teacher-btn" class="action-btn btn-primary" onclick="showLocateView()">
+          Locate Teacher
+        </button>
+      </div>
+
+      <div class="selector-group">
+        <button type="button" id="edit-periods-btn" class="action-btn btn-primary" onclick="openAdminLogin()">
+          Admin Edit Periods
+        </button>
+      </div>
+      <div class="selector-group time-format-group" aria-label="Time format selection">
+        <span class="sel-label">Time:</span>
+        <div class="time-format-toggle" role="group" aria-label="Choose 12 or 24 hour time">
+          <button type="button" id="time-format-12" class="time-format-btn" aria-pressed="true" onclick="setTimeFormat('12')">12-hour</button>
+          <button type="button" id="time-format-24" class="time-format-btn" aria-pressed="false" onclick="setTimeFormat('24')">24-hour</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Period Spotlight -->
+    <section id="spotlight-section" class="spotlight glass" aria-live="polite">
+      <div class="spotlight-top">
+        <div class="active-title-group">
+          <span id="live-dot" class="live-dot"></span>
+          <span id="active-icon" class="active-icon"></span>
+          <div id="active-name" class="active-name">Checking schedule...</div>
+        </div>
+        <div id="active-center-assignment" class="active-center-assignment">Class 9 – Section A</div>
+        <div class="spotlight-meta">
+          <span id="active-range">--:-- – --:--</span>
+          <span id="active-remaining" class="meta-remaining"></span>
+          <span id="active-next" class="meta-next"></span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="active-progress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Student Live Timetable Grid -->
+    <div id="student-view" class="view-container">
+      <main id="schedule-grid" class="grid-wrap" aria-label="Daily Timetable"></main>
+    </div>
+
+    <!-- VIEW 2: Admin Creator Page (unlocked after Admin Login) -->
+    <div id="admin-view" class="view-container hidden">
+      <section class="admin-page glass">
+        <div class="admin-header">
+          <div>
+            <h2 id="admin-heading">Admin Editor: Class 9 – Section A (Monday)</h2>
+            <p>Choose Day, Class, and Section below, then enter Subject and Teacher Name for each period. Visitor view automatically follows the live calendar day.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="action-btn btn-ghost" onclick="lockAdminSession()">Lock Admin</button>
+            <button type="button" class="action-btn btn-ghost" onclick="backToLiveView()">&larr; Back to Live View</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin:12px 0 16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span style="font-size:12px; font-weight:700; min-width:58px; opacity:.8;">Day</span>
+            <div id="admin-day-toggles" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span style="font-size:12px; font-weight:700; min-width:58px; opacity:.8;">Class</span>
+            <div id="admin-class-toggles" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span style="font-size:12px; font-weight:700; min-width:58px; opacity:.8;">Section</span>
+            <div id="admin-section-toggles" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <div id="admin-grid" class="admin-grid"></div>
+
+        <div class="admin-actions">
+          <span id="admin-save-msg" class="save-msg"></span>
+          <button type="button" class="action-btn btn-ghost" onclick="clearCurrentSection()">Clear Day</button>
+          <button type="button" class="action-btn btn-primary" onclick="saveSectionTimetable()">Save &amp; Go Live</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: Locate Teacher -->
+    <div id="locate-view" class="view-container hidden">
+      <section class="locate-page glass">
+        <div class="admin-header">
+          <div>
+            <h2>Locate Teacher</h2>
+            <p>Choose a teacher and subject, then tap Track to see where they have class right now.</p>
+          </div>
+          <button type="button" class="action-btn btn-ghost" onclick="backFromLocate()">&larr; Back to Live View</button>
+        </div>
+
+        <div class="locate-form">
+          <div class="locate-field">
+            <label for="locate-teacher">Teacher Name</label>
+            <select id="locate-teacher" onchange="onLocateTeacherChange()"><option value="">Loading teachers...</option></select>
+          </div>
+          <div class="locate-field">
+            <label for="locate-subject">Subject</label>
+            <select id="locate-subject" onchange="onLocateSubjectChange()"><option value="">Select subject</option></select>
+          </div>
+          <div class="locate-field">
+            <button type="button" class="action-btn btn-primary" onclick="trackTeacher()">Track</button>
+          </div>
+        </div>
+
+        <div id="locate-now" class="locate-now"></div>
+        <div id="locate-result" class="locate-result" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+      <div class="footer-meta">
+        <span>developed by : &quot;Er. Nitesh Kumar Das&quot;</span>
+        <span id="offline-status" class="offline-note">&bull; Offline cache: checking...</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="about-trigger refresh-trigger" id="refresh-btn" onclick="refreshApp()" title="Reload the latest updates">
+          <span class="refresh-icon">&#8635;</span> <span>Refresh</span>
+        </button>
+        <button type="button" class="about-trigger" onclick="openAbout()">
+          <span>&#8505; About</span>
+        </button>
+        <button type="button" class="esewa-trigger" onclick="openEsewaModal()">
+          <span>&#9749; Support via eSewa</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="modal-backdrop" onclick="if(event.target === this) closeAdminLogin()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+      <h2 id="admin-login-title">Admin Login</h2>
+      <p>Enter admin PIN to edit periods for <strong>Class <span id="login-cls-lbl">9</span> – Section <span id="login-sec-lbl">A</span></strong>.</p>
+      <input type="password" id="admin-pin-input" class="modal-input" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
+      <div id="admin-login-error" class="modal-error"></div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button type="button" class="action-btn btn-primary" onclick="verifyAdminLogin()">Unlock Editor</button>
+        <button type="button" class="close-btn" onclick="closeAdminLogin()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- eSewa Tip Modal with Embedded QR -->
+  <div id="esewa-modal" class="modal-backdrop" onclick="if(event.target === this) closeEsewaModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="esewa-modal-title">
+      <h2 id="esewa-modal-title">If you like my hardwork,<br><span class="heading-strong">Contribute for Research !</span></h2>
+      <p>Pick an amount (<strong id="modal-tip-label">NPR 50</strong>), then tap Contribute to open eSewa, or scan the QR below.</p>
+      <div class="tier-row">
+        <button type="button" class="tier-btn" onclick="selectTip(20, this)">NPR 20</button>
+        <button type="button" class="tier-btn active" onclick="selectTip(50, this)">NPR 50</button>
+        <button type="button" class="tier-btn" onclick="selectTip(100, this)">NPR 100</button>
+        <button type="button" class="tier-btn" onclick="selectTip(200, this)">NPR 200</button>
+        <button type="button" class="tier-btn" onclick="selectTip(500, this)">NPR 500</button>
+      </div>
+      <button type="button" id="contribute-btn" class="contribute-btn" onclick="contributeNow()">Contribute NPR 100</button>
+      <div class="qr-box">
+        <img id="esewa-qr-img" src="data:image/png;base64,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" width="640" height="820" decoding="async" alt="Original eSewa QR code" />
+      </div>
+      <div class="qr-amount" id="qr-amount-label">Scan with eSewa, then enter NPR 100</div>
+      <div class="esewa-id-row">
+        <span id="esewa-id-text">98XXXXXXXX</span>
+        <button type="button" class="copy-btn" onclick="copyEsewaId()">Copy ID</button>
+      </div>
+      <div id="modal-toast" class="modal-toast"></div>
+      <button type="button" class="close-btn" onclick="closeEsewaModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="modal-backdrop" onclick="if(event.target === this) closeAbout()">
+    <div class="modal about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <h2 id="about-title">About School Time Table</h2>
+      <div class="about-tag">Free for every student. Always.</div>
+
+      <div class="about-body">
+        <h3>A note from the developer</h3>
+        <p>Hello friends! This app is free, and it will stay free for every student. It is built and kept updated by one person, Er. Nitesh Kumar Das, so that you never have to ask &ldquo;which period is next?&rdquo; again.</p>
+        <p>Making it work smoothly on every phone, fixing things and adding new features takes real time and hard work. If it has made your school day even a little easier, you can say thank you with a cup of <strong>chiya</strong> or some <strong>khaja</strong>. Any amount is welcome, even NPR 20 puts a smile on my face and keeps this project alive and improving.</p>
+        <p>Not able to pay? That is completely okay. Sharing the app with a classmate helps just as much.</p>
+        <p class="about-thanks">Thank you for being part of this. &#128154;</p>
+        <h3>What is this?</h3>
+        <p>A live timetable for Grade IX&ndash;XII, sections A to J. It shows which period is running right now, how much time is left, and what comes next, all by following your own phone's clock, Monday to Friday. On Saturday and Sunday it simply tells you school is closed and resumes from Monday.</p>
+
+        <h3>What you get</h3>
+        <ul>
+          <li>Live period tracker with countdown and progress bar</li>
+          <li>Pick your class and section once, it remembers</li>
+          <li>Works offline after your first visit</li>
+          <li>No ads, no sign-up, no fees</li>
+          <li>Teachers can update periods from the admin panel</li>
+          <li>Locate Teacher: see where any teacher has class right now</li>
+        </ul>
+
+      </div>
+
+      <div class="about-actions">
+        <button type="button" class="contribute-btn" onclick="aboutToSupport()">&#9749; Donate for Research</button>
+        <button type="button" class="close-btn" onclick="closeAbout()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ESEWA_ID ="";        // eSewa ID taken from your original QR
+    const ESEWA_NAME = "Nitesh Kumar Das"; // Name stored in your original QR
+    const ESEWA_LOGIN_URL = "https://esewa.com.np"; // eSewa web login
+    const ADMIN_PIN = "5278"; // Change your Admin PIN before publishing
+    const COUNTER_NAMESPACE = "school-timetable-2026";
+    const COUNTER_KEY = "visits";
+    const STORAGE_KEY = "school_timetable_sections_v5";
+    const LEGACY_STORAGE_KEY = "school_timetable_sections_v4";
+    let selectedTip = 50;
+    let adminAuthenticated = false;
+
+    document.getElementById("esewa-id-text").textContent = ESEWA_ID;
+
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    const CLASSES = ["9", "10", "11", "12"];
+    const SECTIONS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+
+    function getLiveWeekdayName() {
+      const idx = new Date().getDay(); // 0=Sun, 1=Mon ... 5=Fri, 6=Sat
+      if (idx >= 1 && idx <= 5) return DAYS[idx - 1];
+      return "Monday"; // Weekend fallback
+    }
+
+    let activeClass = localStorage.getItem("stt_active_class") || "9";
+    let activeSection = localStorage.getItem("stt_active_section") || "A";
+    let activeDay = getLiveWeekdayName();
+    let adminDay = activeDay;
+    let adminClass = activeClass;
+    let adminSection = activeSection;
+
+    const ICONS = {
+      short_break: `<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+      lunch: `<svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+      dispersal: `<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="4.5" r="2"/><path d="M9 7l-1 5-2.5 5"/><path d="M9 9.5l3 2.5 1.5 5"/><rect x="4" y="8" width="4" height="5" rx="1" fill="#bae6fd" stroke="#0284c7"/><circle cx="17.5" cy="6" r="1.8"/><path d="M17.5 8.5l-.8 4.2-1.7 4.3"/><path d="M17.5 10.5l2.2 2 .8 4.5"/><rect x="13.5" y="9" width="3" height="4" rx="0.8" fill="#a7f3d0" stroke="#059669"/></svg>`,
+      prep: `<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      assembly: `<svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>`,
+      ct: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#065f46" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    };
+
+    const SCHEDULE = [
+      { name: "Reporting to School", start: "07:30", end: "07:30", kind: "milestone" },
+      { name: "Getting Ready for Assembly", start: "07:30", end: "07:40", kind: "prep" },
+      { name: "Assembly", start: "07:40", end: "08:00", kind: "assembly" },
+      { name: "1st Period", start: "08:00", end: "08:40", kind: "period" },
+      { name: "2nd Period", start: "08:40", end: "09:15", kind: "period" },
+      { name: "Short Break", start: "09:15", end: "09:25", kind: "short_break" },
+      { name: "3rd Period", start: "09:25", end: "10:00", kind: "period" },
+      { name: "4th Period", start: "10:00", end: "10:35", kind: "period" },
+      { name: "5th Period", start: "10:35", end: "11:10", kind: "period" },
+      { name: "Lunch Break", start: "11:10", end: "11:40", kind: "lunch" },
+      { name: "6th Period", start: "11:40", end: "12:15", kind: "period" },
+      { name: "7th Period", start: "12:15", end: "12:55", kind: "period" },
+      { name: "Short Break", start: "12:55", end: "13:05", kind: "short_break" },
+      { name: "8th Period", start: "13:05", end: "13:40", kind: "period" },
+      { name: "9th Period", start: "13:40", end: "14:15", kind: "period" },
+      { name: "Class Teacher Period", start: "14:15", end: "14:25", kind: "ct_period" },
+      { name: "Dispersal", start: "14:25", end: "14:25", kind: "dispersal" }
+    ];
+
+    // One-time migration: preserve existing teacher/subject allocations by period number
+    // when the daily timetable's slot positions change.
+    (function migratePeriodIndexes() {
+      const marker = "school_timetable_schedule_migrated_v2";
+      if (localStorage.getItem(marker)) return;
+      const oldToNew = { 4: 3, 5: 4, 6: 6, 8: 7, 9: 8, 10: 10, 12: 11, 13: 13, 14: 14, 15: 15 };
+      try {
+        const raw = JSON.parse(localStorage.getItem("school_timetable_sections_v5") || "{}");
+        Object.keys(raw).forEach(key => {
+          const oldSection = raw[key] || {};
+          const remapped = {};
+          Object.keys(oldSection).forEach(oldIdx => {
+            const newIdx = oldToNew[oldIdx];
+            if (newIdx !== undefined) remapped[newIdx] = oldSection[oldIdx];
+          });
+          raw[key] = remapped;
+        });
+        localStorage.setItem("school_timetable_sections_v5", JSON.stringify(raw));
+        localStorage.setItem(marker, "1");
+      } catch (e) { console.warn("Timetable data migration skipped", e); }
+    })();
+
+    function getAllData() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function getLegacyData() {
+      try { return JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function getSectionKey(cls = activeClass, sec = activeSection, day = activeDay) {
+      return `C${cls}_${sec}_${day}`;
+    }
+    function getSectionData(cls = activeClass, sec = activeSection, day = activeDay) {
+      const all = getAllData();
+      const dayKey = getSectionKey(cls, sec, day);
+      if (all[dayKey]) return all[dayKey];
+      // Fallback to v4 data if v5 day slot hasn't been saved yet
+      const legacy = getLegacyData();
+      const oldData = legacy[`C${cls}_${sec}`] || {};
+      const remap = { 4: 3, 5: 4, 6: 6, 8: 7, 9: 8, 10: 10, 12: 11, 13: 13, 14: 14, 15: 15 };
+      const migrated = {};
+      Object.keys(oldData).forEach(k => { if (remap[k] !== undefined) migrated[remap[k]] = oldData[k]; });
+      return migrated;
+    }
+    function buildAdminSelectors() {
+      const dayEl = document.getElementById("admin-day-toggles");
+      const clsEl = document.getElementById("admin-class-toggles");
+      const secEl = document.getElementById("admin-section-toggles");
+      if (dayEl) {
+        dayEl.innerHTML = DAYS.map(d =>
+          `<button type="button" class="toggle-btn ${d === adminDay ? "active" : ""}" onclick="selectAdminDay('${d}')">${d.slice(0,3)}</button>`
+        ).join("");
+      }
+      if (clsEl) {
+        clsEl.innerHTML = CLASSES.map(c =>
+          `<button type="button" class="toggle-btn ${c === adminClass ? "active" : ""}" onclick="selectAdminClass('${c}')">${c}</button>`
+        ).join("");
+      }
+      if (secEl) {
+        secEl.innerHTML = SECTIONS.map(s =>
+          `<button type="button" class="toggle-btn ${s === adminSection ? "active" : ""}" onclick="selectAdminSection('${s}')">${s}</button>`
+        ).join("");
+      }
+    }
+    function selectAdminDay(d) {
+      adminDay = d;
+      buildAdminSelectors();
+      renderAdminEditor();
+    }
+    function selectAdminClass(c) {
+      adminClass = c;
+      buildAdminSelectors();
+      renderAdminEditor();
+    }
+    function selectAdminSection(s) {
+      adminSection = s;
+      buildAdminSelectors();
+      renderAdminEditor();
+    }
+
+    function buildSelectors() {
+      document.getElementById("class-toggles").innerHTML = CLASSES.map(c =>
+        `<button type="button" class="toggle-btn ${c === activeClass ? "active" : ""}" onclick="selectClass('${c}')">${c}</button>`
+      ).join("");
+      document.getElementById("section-toggles").innerHTML = SECTIONS.map(s =>
+        `<button type="button" class="toggle-btn ${s === activeSection ? "active" : ""}" onclick="selectSection('${s}')">${s}</button>`
+      ).join("");
+    }
+
+    function selectClass(c) {
+      activeClass = c;
+      localStorage.setItem("stt_active_class", c);
+      buildSelectors();
+      renderAssignmentsOnGrid();
+      if (!document.getElementById("admin-view").classList.contains("hidden")) renderAdminEditor();
+      updateClock();
+    }
+
+    function selectSection(s) {
+      activeSection = s;
+      localStorage.setItem("stt_active_section", s);
+      buildSelectors();
+      renderAssignmentsOnGrid();
+      if (!document.getElementById("admin-view").classList.contains("hidden")) renderAdminEditor();
+      updateClock();
+    }
+
+    function openAdminLogin() {
+      if (adminAuthenticated) {
+        showAdminView();
+        return;
+      }
+      document.getElementById("login-cls-lbl").textContent = activeClass;
+      document.getElementById("login-sec-lbl").textContent = activeSection;
+      document.getElementById("admin-pin-input").value = "";
+      document.getElementById("admin-login-error").textContent = "";
+      document.getElementById("admin-login-modal").classList.add("open");
+      setTimeout(() => document.getElementById("admin-pin-input").focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      document.getElementById("admin-login-modal").classList.remove("open");
+    }
+
+    function verifyAdminLogin() {
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      if (pin === ADMIN_PIN) {
+        adminAuthenticated = true;
+        closeAdminLogin();
+        showAdminView();
+      } else {
+        document.getElementById("admin-login-error").textContent = "Invalid Admin PIN.";
+      }
+    }
+
+    function lockAdminSession() {
+      adminAuthenticated = false;
+      backToLiveView();
+    }
+
+    function showAdminView() {
+      adminDay = getLiveWeekdayName();
+      adminClass = activeClass;
+      adminSection = activeSection;
+      document.getElementById("student-view").classList.add("hidden");
+      document.getElementById("spotlight-section").classList.add("hidden");
+      document.getElementById("locate-view").classList.add("hidden");
+      document.getElementById("admin-view").classList.remove("hidden");
+      buildAdminSelectors();
+      renderAdminEditor();
+    }
+
+    function renderAdminEditor() {
+      document.getElementById("admin-heading").textContent = `Admin Editor: Class ${adminClass} – Section ${adminSection} (${adminDay})`;
+      document.getElementById("admin-save-msg").textContent = "";
+      const data = getSectionData(adminClass, adminSection, adminDay);
+      document.getElementById("admin-grid").innerHTML = SCHEDULE.map((item, idx) => {
+        if (item.kind !== "period" && item.kind !== "exam" && item.kind !== "ct_period") return "";
+        const entry = data[idx] || { subject: "", teacher: "" };
+        const subjPlaceholder = item.kind === "ct_period" ? "Class Teacher / Topic" : "Subject name";
+        const teachPlaceholder = item.kind === "ct_period" ? "Teacher name" : "Teacher name";
+        return `
+          <div class="admin-row">
+            <div class="admin-row-title">
+              <span>${item.name}</span>
+              <span class="admin-row-time">${formatTime(item.start)} – ${formatTime(item.end)}</span>
+            </div>
+            <div class="admin-inputs">
+              <input type="text" id="subj-${idx}" placeholder="${subjPlaceholder}" value="${escapeAttr(entry.subject)}" />
+              <input type="text" id="teach-${idx}" placeholder="${teachPlaceholder}" value="${escapeAttr(entry.teacher)}" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function saveSectionTimetable() {
+      const all = getAllData();
+      const secObj = {};
+      SCHEDULE.forEach((item, idx) => {
+        if (item.kind !== "period" && item.kind !== "exam" && item.kind !== "ct_period") return;
+        const sEl = document.getElementById(`subj-${idx}`);
+        const tEl = document.getElementById(`teach-${idx}`);
+        if (sEl && tEl) {
+          const subject = sEl.value.trim();
+          const teacher = tEl.value.trim();
+          if (subject || teacher) secObj[idx] = { subject, teacher };
+        }
+      });
+      all[getSectionKey(adminClass, adminSection, adminDay)] = secObj;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      activeClass = adminClass;
+      activeSection = adminSection;
+      localStorage.setItem("stt_active_class", activeClass);
+      localStorage.setItem("stt_active_section", activeSection);
+      buildSelectors();
+      renderAssignmentsOnGrid();
+      document.getElementById("admin-save-msg").textContent = `Saved Class ${adminClass}-${adminSection} (${adminDay})`;
+      backToLiveView();
+    }
+
+    function clearCurrentSection() {
+      const all = getAllData();
+      delete all[getSectionKey(adminClass, adminSection, adminDay)];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      renderAdminEditor();
+      document.getElementById("admin-save-msg").textContent = `Cleared Class ${adminClass}-${adminSection} (${adminDay})`;
+      renderAssignmentsOnGrid();
+    }
+
+    function backToLiveView() {
+      document.getElementById("admin-view").classList.add("hidden");
+      document.getElementById("student-view").classList.remove("hidden");
+      document.getElementById("spotlight-section").classList.remove("hidden");
+      updateClock();
+    }
+
+    function toSeconds(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 3600 + m * 60;
+    }
+
+    const TIME_FORMAT_KEY = "school_timetable_time_format_v1";
+    let timeFormat = localStorage.getItem(TIME_FORMAT_KEY) === "24" ? "24" : "12";
+
+    function formatTime(hhmm) {
+      const [h24, m] = hhmm.split(":").map(Number);
+      if (timeFormat === "24") return `${String(h24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      const period = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+    }
+
+    function setTimeFormat(format) {
+      timeFormat = format === "24" ? "24" : "12";
+      localStorage.setItem(TIME_FORMAT_KEY, timeFormat);
+      document.getElementById("time-format-12").classList.toggle("active", timeFormat === "12");
+      document.getElementById("time-format-24").classList.toggle("active", timeFormat === "24");
+      document.getElementById("time-format-12").setAttribute("aria-pressed", String(timeFormat === "12"));
+      document.getElementById("time-format-24").setAttribute("aria-pressed", String(timeFormat === "24"));
+      slotElements.forEach((el, idx) => {
+        const timeLabel = el.card.querySelector(".slot-mid span:first-child");
+        if (timeLabel) timeLabel.textContent = `${formatTime(SCHEDULE[idx].start)} – ${formatTime(SCHEDULE[idx].end)}`;
+      });
+      if (!document.getElementById("admin-view").classList.contains("hidden")) renderAdminEditor();
+      updateClock();
+    }
+
+    const gridEl = document.getElementById("schedule-grid");
+    const slotElements = [];
+
+    SCHEDULE.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = "slot-card upcoming";
+      const isLogoSlot = ["short_break", "lunch", "dispersal", "assembly", "milestone", "prep"].includes(item.kind);
+      const logoKey = ["short_break", "lunch", "dispersal", "assembly", "prep"].includes(item.kind) ? item.kind : "prep";
+      const centerBody = isLogoSlot
+        ? `<div class="slot-center-logo">${ICONS[logoKey]}<div class="slot-center-caption">${item.name}</div></div>`
+        : `<div class="slot-center-assignment" id="assign-${idx}"></div>`;
+
+      card.innerHTML = `
+        <div class="slot-top">
+          <div class="slot-title-row">
+            <div class="slot-name">${item.name}</div>
+          </div>
+          <span class="badge badge-upcoming" id="badge-${idx}">Upcoming</span>
+        </div>
+        ${centerBody}
+        <div>
+          <div class="slot-mid">
+            <span>${formatTime(item.start)} – ${formatTime(item.end)}</span>
+            <span class="slot-pct" id="pct-${idx}">0%</span>
+          </div>
+          <div class="slot-bar-track">
+            <div class="slot-bar-fill" id="bar-${idx}"></div>
+          </div>
+        </div>
+      `;
+      gridEl.appendChild(card);
+      slotElements.push({
+        card,
+        badge: card.querySelector(`#badge-${idx}`),
+        assign: isLogoSlot ? null : card.querySelector(`#assign-${idx}`),
+        pct: card.querySelector(`#pct-${idx}`),
+        bar: card.querySelector(`#bar-${idx}`),
+        startSec: toSeconds(item.start),
+        endSec: toSeconds(item.end),
+        kind: item.kind
+      });
+    });
+
+    function renderAssignmentsOnGrid() {
+      activeDay = getLiveWeekdayName();
+      const data = getSectionData(activeClass, activeSection, activeDay);
+      const closedToday = isSchoolClosedNow();
+      SCHEDULE.forEach((item, idx) => {
+        const assignEl = slotElements[idx].assign;
+        if (!assignEl) return;
+        if (closedToday) {
+          assignEl.innerHTML = `<div class="slot-teacher-center">School closed</div>`;
+          return;
+        }
+        const entry = data[idx];
+        const ctHeader = item.kind === "ct_period"
+          ? `<div class="slot-ct-badge-row">${ICONS.ct}<span>Class Teacher</span></div>`
+          : "";
+        if (entry && (entry.subject || entry.teacher)) {
+          const subj = entry.subject || (item.kind === "ct_period" ? "Class Teacher" : "Subject");
+          const teach = entry.teacher || "";
+          assignEl.innerHTML = `${ctHeader}<div class="slot-subject-center">${escapeAttr(subj)}</div>${teach ? `<div class="slot-teacher-center">${escapeAttr(teach)}</div>` : ""}`;
+        } else {
+          assignEl.innerHTML = `${ctHeader}<div class="slot-teacher-center">Class ${activeClass}-${activeSection} • Not set</div>`;
+        }
+      });
+    }
+
+    const clockDateEl = document.getElementById("clock-date");
+    const activeNameEl = document.getElementById("active-name");
+    const activeIconEl = document.getElementById("active-icon");
+    const activeCenterAssignEl = document.getElementById("active-center-assignment");
+    const activeRangeEl = document.getElementById("active-range");
+    const activeRemEl = document.getElementById("active-remaining");
+    const activeNextEl = document.getElementById("active-next");
+    const activeProgEl = document.getElementById("active-progress");
+    const liveDotEl = document.getElementById("live-dot");
+
+    // School runs Monday to Friday only; Saturday (6) and Sunday (0) are closed.
+    function isSchoolClosedNow(now = new Date()) {
+      const d = now.getDay();
+      return d === 0 || d === 6;
+    }
+    let lastRenderedDayKey = null;
+
+    function updateClock() {
+      const now = new Date();
+      const seconds = now.getSeconds();
+      const minutes = now.getMinutes();
+      const hours = now.getHours() % 12;
+      document.getElementById("clock-hour-hand").style.transform = `rotate(${hours * 30 + minutes * 0.5}deg)`;
+      document.getElementById("clock-minute-hand").style.transform = `rotate(${minutes * 6 + seconds * 0.1}deg)`;
+      document.getElementById("clock-second-hand").style.transform = `rotate(${seconds * 6}deg)`;
+      clockDateEl.textContent = now.toLocaleDateString("en-US", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+      const closed = isSchoolClosedNow(now);
+      const dayKey = closed ? `closed-${now.getDay()}` : getLiveWeekdayName();
+      if (dayKey !== lastRenderedDayKey) {
+        lastRenderedDayKey = dayKey;
+        renderAssignmentsOnGrid();
+      }
+
+      if (closed) {
+        slotElements.forEach(el => {
+          el.card.className = "slot-card done";
+          el.badge.className = "badge badge-done";
+          el.badge.textContent = "Closed";
+          el.pct.textContent = "–";
+          el.bar.style.width = "0%";
+        });
+        const dayName = now.toLocaleDateString("en-US", { weekday: "long" });
+        liveDotEl.style.background = "#d97706";
+        activeIconEl.style.display = "none";
+        activeNameEl.textContent = `School Closed – ${dayName}`;
+        activeCenterAssignEl.textContent = "Weekend holiday";
+        activeRangeEl.textContent = "No classes on Saturday & Sunday";
+        activeRemEl.textContent = "";
+        activeNextEl.textContent = `School resumes from Monday at ${formatTime(SCHEDULE[0].start)}`;
+        activeProgEl.style.width = "0%";
+        return;
+      }
+
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      let currentIdx = -1;
+
+      for (let i = 0; i < slotElements.length; i++) {
+        const el = slotElements[i];
+        if (nowSec >= el.startSec && nowSec < el.endSec) {
+          currentIdx = i;
+          const total = Math.max(1, el.endSec - el.startSec);
+          const pct = Math.min(100, Math.max(0, ((nowSec - el.startSec) / total) * 100));
+          el.card.className = "slot-card running";
+          el.badge.className = "badge badge-running";
+          el.badge.textContent = "● LIVE";
+          el.pct.textContent = `${Math.round(pct)}%`;
+          el.bar.style.width = `${pct}%`;
+        } else if (nowSec >= el.endSec) {
+          el.card.className = "slot-card done";
+          el.badge.className = "badge badge-done";
+          el.badge.textContent = "Done";
+          el.pct.textContent = "100%";
+          el.bar.style.width = "100%";
+        } else {
+          el.card.className = "slot-card upcoming";
+          el.badge.className = "badge badge-upcoming";
+          el.badge.textContent = "Upcoming";
+          el.pct.textContent = "0%";
+          el.bar.style.width = "0%";
+        }
+      }
+
+      activeDay = getLiveWeekdayName();
+      const secData = getSectionData(activeClass, activeSection, activeDay);
+
+      if (currentIdx !== -1) {
+        const cur = SCHEDULE[currentIdx];
+        const el = slotElements[currentIdx];
+        const total = Math.max(1, el.endSec - el.startSec);
+        const pct = Math.min(100, Math.max(0, ((nowSec - el.startSec) / total) * 100));
+        const remSec = Math.max(0, el.endSec - nowSec);
+        const entry = secData[currentIdx];
+
+        liveDotEl.style.background = "#10b981";
+        if (cur.kind === "short_break" || cur.kind === "lunch" || cur.kind === "dispersal" || cur.kind === "ct_period") {
+          activeIconEl.innerHTML = ICONS[cur.kind === "ct_period" ? "ct" : cur.kind];
+          activeIconEl.style.display = "inline-flex";
+        } else {
+          activeIconEl.style.display = "none";
+        }
+
+        activeNameEl.textContent = cur.name;
+        if (entry && (entry.subject || entry.teacher)) {
+          activeCenterAssignEl.textContent = `${entry.subject || ""}${entry.teacher ? " • " + entry.teacher : ""}`;
+        } else {
+          activeCenterAssignEl.textContent = `Class ${activeClass} – Section ${activeSection}`;
+        }
+        activeRangeEl.textContent = `${formatTime(cur.start)} – ${formatTime(cur.end)}`;
+        activeRemEl.textContent = `${Math.floor(remSec / 60)}m ${String(remSec % 60).padStart(2, "0")}s left`;
+        activeProgEl.style.width = `${pct}%`;
+        activeNextEl.textContent = currentIdx + 1 < SCHEDULE.length
+          ? `Next: ${SCHEDULE[currentIdx + 1].name} (${formatTime(SCHEDULE[currentIdx + 1].start)})`
+          : "Final slot of the day";
+      } else {
+        const firstStart = slotElements[0].startSec;
+        activeIconEl.style.display = "none";
+        activeCenterAssignEl.textContent = `Class ${activeClass} – Section ${activeSection}`;
+        if (nowSec < firstStart) {
+          const diff = firstStart - nowSec;
+          liveDotEl.style.background = "#0284c7";
+          activeNameEl.textContent = "Before School Hours";
+          activeRangeEl.textContent = `Starts at ${formatTime(SCHEDULE[0].start)}`;
+          activeRemEl.textContent = `Starts in ${Math.floor(diff / 3600)}h ${Math.floor((diff % 3600) / 60)}m ${String(diff % 60).padStart(2, "0")}s`;
+          activeNextEl.textContent = `Next: ${SCHEDULE[0].name}`;
+          activeProgEl.style.width = "0%";
+        } else {
+          liveDotEl.style.background = "#64748b";
+          activeIconEl.innerHTML = ICONS.dispersal;
+          activeIconEl.style.display = "inline-flex";
+          activeNameEl.textContent = "Dispersal";
+          activeRangeEl.textContent = "All periods finished for today";
+          activeRemEl.textContent = "";
+          activeNextEl.textContent = now.getDay() === 5
+            ? "Resumes Monday at 7:30 AM"
+            : "Resumes tomorrow at 7:30 AM";
+          activeProgEl.style.width = "100%";
+        }
+      }
+    }
+
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      const pill = document.getElementById("net-pill");
+      pill.classList.toggle("offline", !online);
+      document.getElementById("net-text").textContent = online ? "Online" : "Offline";
+    }
+
+    function initVisitorCounter() {
+      const localKey = "school_timetable_device_visits";
+      const cachedGlobalKey = "school_timetable_cached_global_visits";
+      const visitEl = document.getElementById("visit-count");
+      const myVisits = parseInt(localStorage.getItem(localKey) || "0", 10) + 1;
+      localStorage.setItem(localKey, String(myVisits));
+      const cachedGlobal = localStorage.getItem(cachedGlobalKey);
+      visitEl.textContent = cachedGlobal ? Number(cachedGlobal).toLocaleString() : myVisits.toLocaleString();
+      if (!navigator.onLine) return;
+      fetch(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`)
+        .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+        .then(data => {
+          const val = Number(data.value);
+          localStorage.setItem(cachedGlobalKey, String(val));
+          visitEl.textContent = val.toLocaleString();
+        })
+        .catch(() => {});
+    }
+
+    function renderQr() {
+      // Original eSewa QR is always shown; only the amount hint changes.
+      document.getElementById("qr-amount-label").textContent = `Scan with eSewa, then enter NPR ${selectedTip}`;
+    }
+
+    function selectTip(amt, el) {
+      selectedTip = amt;
+      document.querySelectorAll(".tier-btn").forEach(b => {
+        b.classList.toggle("active", el ? b === el : b.textContent.trim() === `NPR ${amt}`);
+      });
+      document.getElementById("modal-tip-label").textContent = `NPR ${amt}`;
+      document.getElementById("contribute-btn").textContent = `Contribute NPR ${amt}`;
+      document.getElementById("modal-toast").textContent = "";
+      renderQr();
+    }
+
+    function contributeNow() {
+      const toast = document.getElementById("modal-toast");
+      if (window.AndroidBridge && AndroidBridge.openEsewa) { // Android app: open the eSewa app directly
+        toast.textContent = `Opening eSewa... send NPR ${selectedTip} to ${ESEWA_ID}.`;
+        AndroidBridge.openEsewa();
+        return;
+      }
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      toast.textContent = `Opening eSewa... send NPR ${selectedTip} to ${ESEWA_ID}.`;
+      // Always opens in a NEW tab / the eSewa app, so this page stays as it is.
+      if (isAndroid) {
+        // Opens the eSewa app if installed, otherwise the eSewa login website.
+        const intentUrl = "intent://#Intent;package=com.f1soft.esewa;S.browser_fallback_url=" +
+          encodeURIComponent(ESEWA_LOGIN_URL) + ";end";
+        window.open(intentUrl, "_blank");
+      } else {
+        window.open(ESEWA_LOGIN_URL, "_blank", "noopener");
+      }
+    }
+
+    // Reload the latest updates: refreshes saved copies when online, then reloads the page.
+    async function refreshApp() {
+      const btn = document.getElementById("refresh-btn");
+      if (btn) { btn.classList.add("refreshing"); btn.disabled = true; }
+      // Installed apps (Android / Windows): the app downloads the newest web page if online, then reloads.
+      if (window.AndroidBridge && AndroidBridge.refreshNow) { AndroidBridge.refreshNow(); return; }
+      if (window.electronAPI && electronAPI.refreshNow) { electronAPI.refreshNow(); return; }
+      const work = (async () => {
+        if (!navigator.onLine) return; // offline: keep saved copies so the page still opens
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      })();
+      try { await Promise.race([work, new Promise(r => setTimeout(r, 3000))]); } catch (e) { /* ignore */ }
+      location.reload();
+    }
+
+    // Called by the Android / Windows app: shows live-update status and tells it when it is safe to reload.
+    window.setAppStatus = function (text) {
+      const el = document.getElementById("offline-status");
+      if (el && text) el.textContent = "\u2022 " + text;
+    };
+    window.isAppBusy = function () {
+      const modalOpen = !!document.querySelector(".modal-backdrop.open");
+      const admin = document.getElementById("admin-view");
+      const adminOpen = !!(admin && !admin.classList.contains("hidden") && admin.offsetParent !== null);
+      const loc = document.getElementById("locate-view");
+      const locateOpen = !!(loc && !loc.classList.contains("hidden") && loc.offsetParent !== null);
+      return modalOpen || adminOpen || locateOpen;
+    };
+
+    function openAbout() { document.getElementById("about-modal").classList.add("open"); }
+    function closeAbout() { document.getElementById("about-modal").classList.remove("open"); }
+    function aboutToSupport() { closeAbout(); openEsewaModal(); }
+
+    function openEsewaModal() {
+      document.getElementById("modal-toast").textContent = "";
+      document.getElementById("esewa-modal").classList.add("open");
+    }
+    function closeEsewaModal() { document.getElementById("esewa-modal").classList.remove("open"); }
+
+    function copyEsewaId() {
+      const toast = document.getElementById("modal-toast");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ESEWA_ID)
+          .then(() => { toast.textContent = `Copied ${ESEWA_ID} (NPR ${selectedTip} suggested)`; })
+          .catch(() => { toast.textContent = `eSewa ID: ${ESEWA_ID}`; });
+      } else {
+        toast.textContent = `eSewa ID: ${ESEWA_ID}`;
+      }
+    }
+
+
+    // ===== Locate Teacher =====
+    let locateTrackedOnce = false;
+
+    function normKey(str) { return String(str || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+
+    // Walks every saved period (all classes, sections, weekdays) and returns the list of
+    // { teacher, subject } pairs the admin has entered, so suggestions stay in sync with admin data.
+    function collectTeacherSubjectPairs() {
+      const pairs = [];
+      DAYS.forEach((day) => CLASSES.forEach((cls) => SECTIONS.forEach((sec) => {
+        const data = getSectionData(cls, sec, day);
+        Object.keys(data).forEach((idx) => {
+          const e = data[idx];
+          if (!e) return;
+          const t = String(e.teacher || "").replace(/\s+/g, " ").trim();
+          const sb = String(e.subject || "").replace(/\s+/g, " ").trim();
+          if (t || sb) pairs.push({ teacher: t, subject: sb });
+        });
+      })));
+      return pairs;
+    }
+
+    function uniqueByKey(list) {
+      const seen = new Map();
+      list.forEach((v) => { const k = normKey(v); if (k && !seen.has(k)) seen.set(k, v); });
+      return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+    }
+
+    function fillSelect(id, values, placeholder) {
+      const el = document.getElementById(id);
+      const previous = el.value;
+      el.innerHTML = `<option value="">${placeholder}</option>` +
+        values.map(v => `<option value="${escapeAttr(v)}">${escapeAttr(v)}</option>`).join("");
+      if (values.some(v => normKey(v) === normKey(previous))) el.value = values.find(v => normKey(v) === normKey(previous));
+    }
+
+    function refreshLocateSuggestions() {
+      const pairs = collectTeacherSubjectPairs();
+      const tVal = normKey(document.getElementById("locate-teacher").value);
+      const teachers = uniqueByKey(pairs.map(p => p.teacher).filter(Boolean));
+      const subjects = uniqueByKey(pairs.filter(p => !tVal || normKey(p.teacher) === tVal).map(p => p.subject).filter(Boolean));
+      fillSelect("locate-teacher", teachers, "Select teacher");
+      fillSelect("locate-subject", subjects, "Select subject");
+    }
+
+    function onLocateTeacherChange() {
+      const selectedTeacher = document.getElementById("locate-teacher").value;
+      const pairs = collectTeacherSubjectPairs();
+      const subjects = uniqueByKey(pairs.filter(p => normKey(p.teacher) === normKey(selectedTeacher)).map(p => p.subject).filter(Boolean));
+      fillSelect("locate-subject", subjects, "Select subject");
+    }
+    function onLocateSubjectChange() { /* selection is already constrained to the selected teacher */ }
+
+    function showLocateView() {
+      document.getElementById("student-view").classList.add("hidden");
+      document.getElementById("spotlight-section").classList.add("hidden");
+      document.getElementById("admin-view").classList.add("hidden");
+      document.getElementById("locate-view").classList.remove("hidden");
+      locateTrackedOnce = false;
+      document.getElementById("locate-result").innerHTML = "";
+      document.getElementById("locate-now").textContent = "";
+      refreshLocateSuggestions();
+    }
+
+    function backFromLocate() {
+      locateTrackedOnce = false;
+      document.getElementById("locate-view").classList.add("hidden");
+      document.getElementById("student-view").classList.remove("hidden");
+      document.getElementById("spotlight-section").classList.remove("hidden");
+      updateClock();
+    }
+
+    function findCurrentSlotIndex(now = new Date()) {
+      const sec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      for (let i = 0; i < SCHEDULE.length; i++) {
+        if (sec >= toSeconds(SCHEDULE[i].start) && sec < toSeconds(SCHEDULE[i].end)) return i;
+      }
+      return -1;
+    }
+
+    function trackTeacher() {
+      const teacherRaw = document.getElementById("locate-teacher").value.trim();
+      const subjectRaw = document.getElementById("locate-subject").value.trim();
+      const resEl = document.getElementById("locate-result");
+      const nowEl = document.getElementById("locate-now");
+      locateTrackedOnce = true;
+
+      if (!teacherRaw || !subjectRaw) {
+        resEl.innerHTML = `<div class="locate-card info"><div class="lc-main">Please select both teacher and subject</div></div>`;
+        nowEl.textContent = "";
+        return;
+      }
+
+      const now = new Date();
+      const leisure = `<div class="locate-card leisure"><div class="lc-main">Leisure Period, please Call</div><div class="lc-sub">${escapeAttr(teacherRaw)} has no class right now.</div></div>`;
+
+      if (isSchoolClosedNow(now)) {
+        nowEl.textContent = "";
+        resEl.innerHTML = `<div class="locate-card info"><div class="lc-main">School is closed today</div><div class="lc-sub">Classes resume on Monday.</div></div>`;
+        return;
+      }
+
+      const day = getLiveWeekdayName();
+      const idx = findCurrentSlotIndex(now);
+      const slot = idx >= 0 ? SCHEDULE[idx] : null;
+      nowEl.textContent = slot ? `Now: ${slot.name} (${formatTime(slot.start)} – ${formatTime(slot.end)}) • ${day}` : `Now: outside school hours • ${day}`;
+
+      if (!slot || (slot.kind !== "period" && slot.kind !== "exam" && slot.kind !== "ct_period")) {
+        resEl.innerHTML = leisure;
+        return;
+      }
+
+      const tKey = normKey(teacherRaw);
+      const sKey = normKey(subjectRaw);
+      const matches = [];
+      CLASSES.forEach((cls) => SECTIONS.forEach((sec) => {
+        const e = getSectionData(cls, sec, day)[idx];
+        if (!e || normKey(e.teacher) !== tKey) return;
+        if (sKey && normKey(e.subject) !== sKey) return;
+        matches.push({ cls, sec, subject: e.subject || "" });
+      }));
+
+      if (!matches.length) { resEl.innerHTML = leisure; return; }
+
+      resEl.innerHTML = matches.map((m) => `
+        <div class="locate-card">
+          <div class="lc-main">Class ${m.cls} – Section ${m.sec}</div>
+          <div class="lc-sub">${escapeAttr(teacherRaw)}${m.subject ? " • " + escapeAttr(m.subject) : ""} • ${escapeAttr(slot.name)}</div>
+        </div>`).join("");
+    }
+
+    // Keep an open result fresh as periods change.
+    setInterval(() => {
+      const v = document.getElementById("locate-view");
+      if (locateTrackedOnce && v && !v.classList.contains("hidden")) trackTeacher();
+    }, 15000);
+
+    function registerOfflineWorker() {
+      const statusEl = document.getElementById("offline-status");
+      if (location.protocol === "file:") { statusEl.textContent = "\u2022 Works offline"; return; } // inside the Android / Windows app
+      if (!("serviceWorker" in navigator)) {
+        statusEl.textContent = "• Offline cache: unsupported browser";
+        return;
+      }
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => { statusEl.textContent = "• Offline cache: ready"; })
+        .catch(() => { statusEl.textContent = "• Offline cache: requires HTTPS / GitHub Pages"; });
+    }
+
+    window.addEventListener("online", () => { updateNetworkUI(); initVisitorCounter(); });
+    window.addEventListener("offline", updateNetworkUI);
+
+    buildSelectors();
+    renderAssignmentsOnGrid();
+    document.getElementById("time-format-12").classList.toggle("active", timeFormat === "12");
+    document.getElementById("time-format-24").classList.toggle("active", timeFormat === "24");
+    document.getElementById("time-format-12").setAttribute("aria-pressed", String(timeFormat === "12"));
+    document.getElementById("time-format-24").setAttribute("aria-pressed", String(timeFormat === "24"));
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateNetworkUI();
+    initVisitorCounter();
+    registerOfflineWorker();
+  </script>
+</body>
+</html>
