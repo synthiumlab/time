@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f8fbff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -782,69 +782,6 @@
     .locate-card.info { border-color: #cbd5e1; }
     .locate-card.info .lc-main { color: #334155; }
     .locate-now { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
-
-    /* Mobile-first readability and adaptive timetable layout */
-    .app-shell { min-height:100svh; height:auto; overflow:visible; }
-    body { min-height:100%; height:auto; overflow-x:hidden; overflow-y:auto; }
-    .header { grid-template-columns:minmax(64px,auto) 1fr minmax(0,auto); align-items:center; min-height:88px; }
-    .header-left { display:flex; align-items:center; justify-content:flex-start; gap:8px; min-width:0; }
-    .analog-clock-box { flex-direction:column; align-items:center; justify-content:center; gap:3px; }
-    .analog-clock { width:62px; height:62px; flex-basis:62px; }
-    .clock-date { text-align:center; font-size:clamp(.58rem,1.8vw,.72rem); line-height:1.2; white-space:normal; }
-    .header-status { display:flex; flex-direction:column; gap:4px; }
-    .brand { grid-column:2; text-align:center; min-width:0; }
-    .brand h1 { display:flex; justify-content:center; align-items:center; gap:5px; font-size:clamp(1rem,4vw,1.5rem); white-space:nowrap; }
-    .brand-icon { margin-right:0; flex:0 0 auto; }
-    .header-right { min-width:0; }
-    .selector-bar { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7px 10px; }
-    .selector-group { min-width:0; flex-wrap:nowrap; }
-    .selector-group .toggle-pills { min-width:0; flex-wrap:wrap; margin-bottom:0; }
-    .time-format-group { justify-content:flex-end; }
-    .time-format-group .sel-label { display:none; }
-    .time-format-btn { min-height:27px; padding:3px 8px; font-size:.66rem; }
-    .time-format-toggle { gap:2px; padding:2px; }
-    .action-btn { min-height:36px; padding:7px 10px; font-size:.74rem; white-space:nowrap; }
-    .slot-grid, .grid-wrap { align-items:stretch; }
-    .slot-card { min-width:0; min-height:112px; padding:9px 10px; }
-    .slot-name { font-size:clamp(.78rem,2.5vw,.92rem); line-height:1.2; overflow-wrap:anywhere; }
-    .slot-time, .slot-range, .slot-card .time-range { font-size:clamp(.72rem,2.2vw,.86rem); }
-    .slot-center-caption { font-size:.68rem; line-height:1.2; }
-    @media (max-width:640px) {
-      .app-shell { padding:7px 8px 16px; gap:7px; }
-      .header { grid-template-columns:68px minmax(0,1fr); padding:7px 9px; gap:6px; }
-      .header-left { grid-row:1; grid-column:1; flex-direction:column; gap:4px; }
-      .header-status { display:none; }
-      .brand { grid-row:1; grid-column:2; text-align:center; }
-      .brand h1 { white-space:normal; font-size:clamp(1rem,5vw,1.28rem); }
-      .brand p { font-size:.62rem; }
-      .header-right { display:none; }
-      .analog-clock { width:58px; height:58px; flex-basis:58px; }
-      .selector-bar { grid-template-columns:1fr 1fr; padding:8px; gap:7px; }
-      .selector-group { gap:4px; }
-      .sel-label { font-size:.62rem; }
-      .toggle-pills button, .toggle-pills .toggle-btn { min-height:34px; padding:6px 9px; font-size:.76rem; }
-      #locate-teacher-btn, #edit-periods-btn { width:100%; justify-content:center; }
-      .time-format-group { grid-column:2; justify-content:flex-end; }
-      .grid-wrap { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-      .slot-card { min-height:118px; padding:9px 8px; }
-      .slot-center-logo svg { width:27px; height:27px; }
-      .slot-center-caption { font-size:.62rem; }
-      #spotlight-section { padding:10px; }
-      .active-name { font-size:.9rem; }
-      .footer { padding-bottom:10px; }
-    }
-    /* Landscape phones: preserve readable cards and allow normal vertical scrolling. */
-    @media (max-height:520px) and (orientation:landscape) {
-      .app-shell { height:auto !important; min-height:100svh; overflow:visible !important; }
-      body { height:auto !important; overflow-y:auto !important; }
-      .header { min-height:68px; padding:5px 10px; }
-      .analog-clock { width:48px; height:48px; flex-basis:48px; }
-      .clock-date { font-size:.58rem; }
-      .selector-bar { position:relative; }
-      .grid-wrap { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .slot-card { min-height:112px; }
-    }
-
   </style>
 </head>
 <body>
@@ -856,6 +793,21 @@
     <!-- Header with centered "School Time Table" (school name removed) -->
     <header class="header glass">
       <div class="header-left">
+        <div id="net-pill" class="pill">
+          <span class="pill-dot"></span>
+          <span id="net-text">Online</span>
+        </div>
+        <div class="pill visits" title="Total visits recorded">
+          <span>Visits: <strong id="visit-count">...</strong></span>
+        </div>
+      </div>
+
+      <div class="brand">
+        <h1><img class="brand-icon" src="icon-192.png" alt="" width="32" height="32" />School Time Table</h1>
+        <p>Grade IX–XII &bull; School Session 2026–27</p>
+      </div>
+
+      <div class="header-right">
         <div class="clock-box analog-clock-box">
           <div class="analog-clock" role="img" aria-label="Live analog clock">
             <span class="clock-number n12">12</span><span class="clock-number n3">3</span>
@@ -867,23 +819,7 @@
           </div>
           <div id="clock-date" class="clock-date">Loading date...</div>
         </div>
-        <div class="header-status">
-        <div id="net-pill" class="pill">
-          <span class="pill-dot"></span>
-          <span id="net-text">Online</span>
-        </div>
-        <div class="pill visits" title="Total visits recorded">
-          <span>Visits: <strong id="visit-count">...</strong></span>
-        </div>
-        </div>
       </div>
-
-      <div class="brand">
-        <h1><img class="brand-icon" src="icon-192.png" alt="" width="32" height="32" />School Time Table</h1>
-        <p>Grade IX–XII &bull; School Session 2026–27</p>
-      </div>
-
-      <div class="header-right"></div>
     </header>
 
     <!-- Class & Section Selector Toggle Bar -->
@@ -1619,7 +1555,7 @@
           liveDotEl.style.background = "#64748b";
           activeIconEl.innerHTML = ICONS.dispersal;
           activeIconEl.style.display = "inline-flex";
-          activeNameEl.textContent = "Dispersal";
+          activeNameEl.textContent = "Dispersal / Day Completed";
           activeRangeEl.textContent = "All periods finished for today";
           activeRemEl.textContent = "";
           activeNextEl.textContent = now.getDay() === 5
