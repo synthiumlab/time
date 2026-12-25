@@ -1,16 +1,17 @@
-School Time Table — GitHub Bundle
-Upload all files in this zip to the root of your GitHub repository (keep your existing icon PNG/JPEG files in the same folder).
-Included files
-`index.html` — Updated app with shared sync (`timetable.json` + optional live Cloud Sync URL), plus Export/Import JSON in the Admin panel.
-`sw.js` — Bumped cache version to `v17` and configured `timetable.json` to always load network-first (with offline fallback).
-`manifest.webmanifest` — Web app manifest.
-`timetable.json` — Shared timetable data file fetched by Android APK, Windows app, and web browsers.
-Two ways to sync edits everywhere
-GitHub-only (no extra account):
-Open Admin Edit Periods, make your changes, click Save & Sync, then click Export JSON to download `timetable.json`.
-Upload/replace `timetable.json` in your GitHub repo.
-Every Android APK, Windows app, and browser will pull the new timetable automatically (on load, every 60s when idle, or when tapping Refresh).
-Instant live cloud sync (Firebase / Supabase / Cloudflare Worker):
-Open Admin Edit Periods -> Cloud Sync Settings.
-Paste your Read URL, Write URL (optional), and API Key/Bearer Token (optional), then click Save Settings.
-Every Save & Sync pushes directly to the cloud endpoint and syncs across all devices.
+# School Time Table, GitHub bundle (v25)
+
+Upload all files in this folder to the root of your repository.
+Delete the old `index-v3.html` if it is in the repository. The page file is `index.html`.
+
+Before uploading, paste your server URL into `const SERVER_URL = "";` in `index.html`.
+
+## Changes in v25
+- Nine themes in Settings; breathing light on the running period; exam warnings; exam timer starts blank.
+
+## Changes in v24
+- Shared timetable and visit count stored on a server; admin PIN checked there, not in the page.
+- Refresh every 30 seconds; offline cache no longer grows.
+- Exam clock opens in the same window, with a bigger clock and a narrower timer panel.
+
+## Files
+`index.html`, `sw.js`, `manifest.webmanifest`, `timetable.json`, `README.md`, icon files
