@@ -1413,7 +1413,7 @@
     }
     .btn-start { background: #16a34a; color: #fff; }
     .btn-pause { background: #d97706; color: #fff; }
-    .btn-reset { background: #334155; color: #f8fafc; }
+    .btn-reset { background: #dc2626; color: #fff; }
     .btn-fs {
       background: rgba(56, 189, 248, 0.18);
       color: var(--accent);
@@ -1564,12 +1564,37 @@
       .board {
         height: auto;
         min-height: 100dvh;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
         gap: 14px;
+        padding: 0;
       }
-      .clock-col { order: -1; }
-      .big-clock { width: min(92vw, 560px); height: min(92vw, 560px); }
-      .left-col { width: 100%; max-width: 280px; justify-self: center; }
+      /* Title bar first, then the clock, then the timer */
+      .left-col { display: contents; }
+      .title-box {
+        order: -2;
+        display: grid;
+        grid-template-columns: 76px 1fr 76px;
+        align-items: center;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+        border-width: 0 0 1.5px;
+        border-radius: 0;
+        text-align: center;
+      }
+      .title-box h1 { grid-column: 2; grid-row: 1; font-size: 1.05rem; }
+      .title-box p { grid-column: 2; grid-row: 2; font-size: 0.72rem; margin: 0; }
+      .title-box .btn-back { grid-column: 1; grid-row: 1 / 3; margin: 0; justify-self: start; }
+      .clock-col { order: -1; padding: 0 12px; }
+      .big-clock { width: min(90vw, 560px); height: min(90vw, 560px); }
+      .digital-card { align-self: stretch; }
+      .exam-panel {
+        border-width: 1.5px 0 0;
+        border-radius: 0;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .duration-inputs { justify-content: center; }
+      .btn-row { flex-direction: row; }
+      .btn-row .btn { flex: 1; width: auto; padding: 10px 4px; font-size: 0.85rem; }
     }
   </style>
 </head>
@@ -1594,7 +1619,7 @@
         <div class="btn-row">
           <button type="button" class="btn btn-start" onclick="startExam()">Start</button>
           <button type="button" class="btn btn-pause" onclick="pauseExam()">Pause</button>
-          <button type="button" class="btn btn-reset" onclick="resetExam()">Stop</button>
+          <button type="button" class="btn btn-reset" onclick="resetExam()">Reset</button>
         </div>
         <div class="stats">
           <div class="stat-box">
@@ -1757,14 +1782,14 @@
       }
       examOpen = true;
       frame.classList.add("open");
-      document.body.style.overflow = "hidden";
+      document.body.style.overflow = document.documentElement.style.overflow = "hidden";
       if (location.hash !== "#exam") history.pushState({ exam: true }, "", "#exam");
     }
 
     function hideExamClock() {
       examOpen = false; // stops the observer from going back a second time
       document.getElementById("exam-view")?.classList.remove("open");
-      document.body.style.overflow = "";
+      document.body.style.overflow = document.documentElement.style.overflow = "";
     }
     function closeExamClock() {
       // Hide first, so Back works even where browser history does not.
