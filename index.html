@@ -244,6 +244,22 @@
       .selector-row-top .selector-group { width: 100%; }
     }
     /* Themes: colours only, the layout and grid stay as they are */
+    html[data-theme="midnight"]{--page:#101827;--surface:#182438;--soft:#101827;--glass-edge:#8bb8ff55;--text-primary:#dce8f7;--text-secondary:#dce8f7;--text-muted:#dce8f7;--accent:#8bb8ff;--accent-soft:#8bb8ff;--accent2:#8bb8ff;}
+    html[data-theme="aurora"]{--page:#e0f7f4;--surface:#f5fffd;--soft:#e0f7f4;--glass-edge:#0f766e55;--text-primary:#123d3a;--text-secondary:#123d3a;--text-muted:#123d3a;--accent:#0f766e;--accent-soft:#0f766e;--accent2:#0f766e;}
+    html[data-theme="lavender"]{--page:#f0eaff;--surface:#fcfaff;--soft:#f0eaff;--glass-edge:#7c3aed55;--text-primary:#35245d;--text-secondary:#35245d;--text-muted:#35245d;--accent:#7c3aed;--accent-soft:#7c3aed;--accent2:#7c3aed;}
+    html[data-theme="cyber"]{--page:#071923;--surface:#102b38;--soft:#071923;--glass-edge:#06b6d455;--text-primary:#e0fbff;--text-secondary:#e0fbff;--text-muted:#e0fbff;--accent:#06b6d4;--accent-soft:#06b6d4;--accent2:#06b6d4;}
+    html[data-theme="minimal"]{--page:#eef1f4;--surface:#ffffff;--soft:#eef1f4;--glass-edge:#64748b55;--text-primary:#263445;--text-secondary:#263445;--text-muted:#263445;--accent:#64748b;--accent-soft:#64748b;--accent2:#64748b;}
+    html[data-theme="sand"]{--page:#f5eadc;--surface:#fffaf3;--soft:#f5eadc;--glass-edge:#b7794b55;--text-primary:#49301e;--text-secondary:#49301e;--text-muted:#49301e;--accent:#b7794b;--accent-soft:#b7794b;--accent2:#b7794b;}
+    html[data-theme="crimson"]{--page:#fff0f1;--surface:#fffafa;--soft:#fff0f1;--glass-edge:#be123c55;--text-primary:#4b1520;--text-secondary:#4b1520;--text-muted:#4b1520;--accent:#be123c;--accent-soft:#be123c;--accent2:#be123c;}
+    html[data-theme="teal"]{--page:#dff5f2;--surface:#f7fffe;--soft:#dff5f2;--glass-edge:#0f766e55;--text-primary:#123d3a;--text-secondary:#123d3a;--text-muted:#123d3a;--accent:#0f766e;--accent-soft:#0f766e;--accent2:#0f766e;}
+    html[data-theme="royal"]{--page:#eee8ff;--surface:#fbf9ff;--soft:#eee8ff;--glass-edge:#6d28d955;--text-primary:#30205d;--text-secondary:#30205d;--text-muted:#30205d;--accent:#6d28d9;--accent-soft:#6d28d9;--accent2:#6d28d9;}
+    html[data-theme="mint"]{--page:#e4f8ef;--surface:#f8fffb;--soft:#e4f8ef;--glass-edge:#10b98155;--text-primary:#164332;--text-secondary:#164332;--text-muted:#164332;--accent:#10b981;--accent-soft:#10b981;--accent2:#10b981;}
+    html[data-theme="sunset"]{--page:#fff0e5;--surface:#fffaf6;--soft:#fff0e5;--glass-edge:#f9731655;--text-primary:#4a2515;--text-secondary:#4a2515;--text-muted:#4a2515;--accent:#f97316;--accent-soft:#f97316;--accent2:#f97316;}
+    html[data-theme="ice"]{--page:#e8f7ff;--surface:#fbfeff;--soft:#e8f7ff;--glass-edge:#0284c755;--text-primary:#12334a;--text-secondary:#12334a;--text-muted:#12334a;--accent:#0284c7;--accent-soft:#0284c7;--accent2:#0284c7;}
+    html[data-theme="graphite"]{--page:#e7e9ed;--surface:#f8f9fb;--soft:#e7e9ed;--glass-edge:#47556955;--text-primary:#252a33;--text-secondary:#252a33;--text-muted:#252a33;--accent:#475569;--accent-soft:#475569;--accent2:#475569;}
+    html[data-theme="coffee"]{--page:#f2e8df;--surface:#fffaf5;--soft:#f2e8df;--glass-edge:#92400e55;--text-primary:#3d2618;--text-secondary:#3d2618;--text-muted:#3d2618;--accent:#92400e;--accent-soft:#92400e;--accent2:#92400e;}
+    html[data-theme="pearl"]{--page:#f4f5f7;--surface:#ffffff;--soft:#f4f5f7;--glass-edge:#64748b55;--text-primary:#303744;--text-secondary:#303744;--text-muted:#303744;--accent:#64748b;--accent-soft:#64748b;--accent2:#64748b;}
+
     html[data-theme="dark"] { --page:#0e131b; --surface:#171e29; --soft:#212a38; --glass-edge:#313d4f; --text-primary:#f1f5f9; --text-secondary:#aab6c8; --text-muted:#aab6c8; --accent:#7cc4ff; --accent-soft:#2563a8; --accent2:#2563a8; }
     html[data-theme="bright"] { --page:#ffffff; --surface:#ffffff; --soft:#f0f5ff; --glass-edge:#b9ccf5; --text-primary:#0a0a12; --text-secondary:#33334a; --text-muted:#33334a; --accent:#0b57ff; --accent-soft:#7a1fff; --accent2:#7a1fff; }
     html[data-theme="glassy"] { --page:linear-gradient(135deg,#8ec5fc 0%,#c2a7f5 50%,#f7b7d2 100%) fixed; --surface:rgba(255,255,255,.46); --soft:rgba(255,255,255,.55); --glass-edge:rgba(255,255,255,.75); --text-primary:#151530; --text-secondary:#2e2e52; --text-muted:#2e2e52; --accent:#3730a3; --accent-soft:#6d5bd0; --accent2:#6d5bd0; }
@@ -294,6 +310,13 @@
     @keyframes breathe-diary { 0%, 100% { box-shadow: 0 0 4px rgba(250, 204, 21, .35); } 50% { box-shadow: 0 0 24px 6px rgba(250, 204, 21, .95); } }
     html .slot-card.running.diary { border: 2px solid #eab308; animation-name: breathe-diary; }
     .slot-card.running .badge-running::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #5eead4; animation: breathe-dot 2.4s ease-in-out infinite; }
+ 
+    .theme-select { margin: 7px 0 0; width:100%; cursor:pointer; font-weight:700; }
+    .format-line { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; }
+    .format-line + .format-line { padding-top:9px; border-top:1px solid var(--glass-edge); }
+    .admin-setting-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .admin-setting-actions .action-btn { flex:1; min-width:120px; }
+    @media(max-width:480px){ .format-line {align-items:flex-start; flex-direction:column;} .format-line .time-format-toggle{align-self:flex-end;} }
   </style>
 </head>
 <body>
@@ -406,6 +429,8 @@
       else document.documentElement.setAttribute("data-theme", name);
       try { localStorage.setItem("stt_theme", name); } catch (_) {}
       document.querySelectorAll(".theme-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === name)));
+      const themeSelect = document.getElementById("theme-select");
+      if (themeSelect) themeSelect.value = name;
     }
     let savedTheme = "classic";
     try { savedTheme = localStorage.getItem("stt_theme") || "classic"; } catch (_) {}
@@ -462,7 +487,7 @@
         </div>
         <div class="assign-stack">
           <div id="active-center-assignment" class="active-center-assignment">Class 9 – Section A</div>
-          <div id="class-teacher" class="class-teacher"></div>
+          <div id="class-teacher" class="class-teacher" title="Class Teacher"></div>
         </div>
         <div class="spotlight-meta">
           <span id="active-range">--:-- – --:--</span>
@@ -584,17 +609,7 @@
 
         <div class="settings-item" style="flex-direction:column; align-items:stretch; flex-shrink:0;">
           <span class="settings-item-title">Theme</span>
-          <div class="theme-picker" role="group" aria-label="Choose a theme">
-            <button type="button" class="theme-btn" data-pick="classic" aria-pressed="false" onclick="setTheme('classic')"><i style="background:#245d8f"></i>Classic</button>
-            <button type="button" class="theme-btn" data-pick="dark" aria-pressed="false" onclick="setTheme('dark')"><i style="background:#171e29"></i>Dark</button>
-            <button type="button" class="theme-btn" data-pick="bright" aria-pressed="false" onclick="setTheme('bright')"><i style="background:#0b57ff"></i>Bright</button>
-            <button type="button" class="theme-btn" data-pick="glassy" aria-pressed="false" onclick="setTheme('glassy')"><i style="background:linear-gradient(135deg,#8ec5fc,#f7b7d2)"></i>Glassy</button>
-            <button type="button" class="theme-btn" data-pick="blue" aria-pressed="false" onclick="setTheme('blue')"><i style="background:#1677ff"></i>Blue</button>
-            <button type="button" class="theme-btn" data-pick="green" aria-pressed="false" onclick="setTheme('green')"><i style="background:#1f9d55"></i>Green</button>
-            <button type="button" class="theme-btn" data-pick="pink" aria-pressed="false" onclick="setTheme('pink')"><i style="background:#e0457f"></i>Pink</button>
-            <button type="button" class="theme-btn" data-pick="olive" aria-pressed="false" onclick="setTheme('olive')"><i style="background:#808f24"></i>Olive</button>
-            <button type="button" class="theme-btn" data-pick="orange" aria-pressed="false" onclick="setTheme('orange')"><i style="background:#ea7a0c"></i>Orange</button>
-          </div>
+          <label class="settings-item-title" for="theme-select">Choose appearance</label><select id="theme-select" class="modal-input theme-select" aria-label="Choose theme" onchange="setTheme(this.value)"><option value="classic">Classic</option><option value="dark">Dark</option><option value="bright">Bright</option><option value="glassy">Glassy</option><option value="blue">Ocean Blue</option><option value="green">Forest Green</option><option value="pink">Rose Pink</option><option value="olive">Olive</option><option value="orange">Amber</option><option value="midnight">Midnight Navy</option><option value="aurora">Aurora</option><option value="lavender">Lavender</option><option value="cyber">Cyber Neon</option><option value="minimal">Minimal Slate</option><option value="sand">Warm Sand</option><option value="crimson">Crimson</option><option value="teal">Modern Teal</option><option value="royal">Royal Purple</option><option value="mint">Mint Fresh</option><option value="sunset">Sunset</option><option value="ice">Arctic Ice</option><option value="graphite">Graphite</option><option value="coffee">Coffee</option><option value="pearl">Pearl White</option></select>
         </div>
 
         <div class="settings-item">
@@ -613,42 +628,28 @@
           <button type="button" id="locate-teacher-btn" class="action-btn btn-primary" onclick="closeSettings(); showLocateView();">Open</button>
         </div>
 
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">Time Format</span>
-            <span class="settings-item-desc">Switch between 12-hour and 24-hour clock</span>
-          </div>
-          <div class="time-format-toggle" role="group" aria-label="Choose 12 or 24 hour time">
-            <button type="button" id="time-format-12" class="time-format-btn" aria-pressed="true" onclick="setTimeFormat('12')">12h</button>
-            <button type="button" id="time-format-24" class="time-format-btn" aria-pressed="false" onclick="setTimeFormat('24')">24h</button>
-          </div>
+        <div class="settings-item format-settings" style="flex-direction:column;align-items:stretch;">
+          <div class="format-line"><div class="settings-item-info"><span class="settings-item-title">Time Format</span><span class="settings-item-desc">12-hour or 24-hour clock</span></div>
+            <div class="time-format-toggle" role="group" aria-label="Choose 12 or 24 hour time">
+              <button type="button" id="time-format-12" class="time-format-btn" aria-pressed="true" onclick="setTimeFormat('12')">12h</button>
+              <button type="button" id="time-format-24" class="time-format-btn" aria-pressed="false" onclick="setTimeFormat('24')">24h</button>
+            </div></div>
+          <div class="format-line"><div class="settings-item-info"><span class="settings-item-title">Date Format</span><span class="settings-item-desc">English (AD) or Nepali (BS)</span></div>
+            <div class="time-format-toggle" role="group" aria-label="Date format">
+              <button type="button" id="cal-ad" class="time-format-btn" onclick="setCalendar('ad')">AD</button>
+              <button type="button" id="cal-bs" class="time-format-btn" onclick="setCalendar('bs')">BS</button>
+            </div></div>
         </div>
 
-        <div class="settings-item">
+        <div class="settings-item admin-settings-group" style="flex-direction:column;align-items:stretch;">
           <div class="settings-item-info">
-            <span class="settings-item-title">Date Format</span>
-            <span class="settings-item-desc">English (AD) or Nepali (BS) date</span>
+            <span class="settings-item-title">School Administration</span>
+            <span class="settings-item-desc">School session, class teachers and timetable management</span>
           </div>
-          <div class="time-format-toggle" role="group" aria-label="Date format">
-            <button type="button" id="cal-ad" class="time-format-btn" onclick="setCalendar('ad')">AD</button>
-            <button type="button" id="cal-bs" class="time-format-btn" onclick="setCalendar('bs')">BS</button>
+          <div class="admin-setting-actions">
+            <button type="button" class="action-btn btn-primary" onclick="openSchoolSetup()">School Setup</button>
+            <button type="button" id="edit-periods-btn" class="action-btn btn-primary" onclick="closeSettings(); openAdminLogin();" aria-label="Admin edit periods">&#9998; Edit Periods</button>
           </div>
-        </div>
-
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">School Setup</span>
-            <span class="settings-item-desc">Session and class teachers (admin)</span>
-          </div>
-          <button type="button" class="action-btn btn-primary" onclick="openSchoolSetup()">Edit</button>
-        </div>
-
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">Admin Edit Periods</span>
-            <span class="settings-item-desc">Edit timetable, subjects &amp; JSON export/import</span>
-          </div>
-          <button type="button" id="edit-periods-btn" class="action-btn btn-primary" style="width:auto; height:auto; padding:7px 13px; margin-left:0;" onclick="closeSettings(); openAdminLogin();" aria-label="Admin edit periods">&#9998; Edit</button>
         </div>
 
         <div class="settings-item">
@@ -837,7 +838,7 @@
     function renderSchoolInfo() {
       document.getElementById("session-label").textContent = sessionName();
       const name = classTeacher(activeClass, activeSection);
-      document.getElementById("class-teacher").textContent = name ? `Class Teacher: ${name}` : "";
+      document.getElementById("class-teacher").textContent = name ? `CT: ${name}` : "";
     }
 
     let setupWanted = false;
