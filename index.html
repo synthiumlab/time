@@ -244,6 +244,21 @@
       .selector-row-top .selector-group { width: 100%; }
     }
     /* Themes: colours only, the layout and grid stay as they are */
+    html[data-theme="midnight"]{--page:#101827;--surface:#182438;--soft:#101827;--glass-edge:#8bb8ff55;--text-primary:#dce8f7;--text-secondary:#dce8f7;--text-muted:#dce8f7;--accent:#8bb8ff;--accent-soft:#8bb8ff;--accent2:#8bb8ff;}
+    html[data-theme="aurora"]{--page:#e0f7f4;--surface:#f5fffd;--soft:#e0f7f4;--glass-edge:#0f766e55;--text-primary:#123d3a;--text-secondary:#123d3a;--text-muted:#123d3a;--accent:#0f766e;--accent-soft:#0f766e;--accent2:#0f766e;}
+    html[data-theme="lavender"]{--page:#f0eaff;--surface:#fcfaff;--soft:#f0eaff;--glass-edge:#7c3aed55;--text-primary:#35245d;--text-secondary:#35245d;--text-muted:#35245d;--accent:#7c3aed;--accent-soft:#7c3aed;--accent2:#7c3aed;}
+    html[data-theme="cyber"]{--page:#071923;--surface:#102b38;--soft:#071923;--glass-edge:#06b6d455;--text-primary:#e0fbff;--text-secondary:#e0fbff;--text-muted:#e0fbff;--accent:#06b6d4;--accent-soft:#06b6d4;--accent2:#06b6d4;}
+    html[data-theme="minimal"]{--page:#eef1f4;--surface:#ffffff;--soft:#eef1f4;--glass-edge:#64748b55;--text-primary:#263445;--text-secondary:#263445;--text-muted:#263445;--accent:#64748b;--accent-soft:#64748b;--accent2:#64748b;}
+    html[data-theme="sand"]{--page:#f5eadc;--surface:#fffaf3;--soft:#f5eadc;--glass-edge:#b7794b55;--text-primary:#49301e;--text-secondary:#49301e;--text-muted:#49301e;--accent:#b7794b;--accent-soft:#b7794b;--accent2:#b7794b;}
+    html[data-theme="crimson"]{--page:#fff0f1;--surface:#fffafa;--soft:#fff0f1;--glass-edge:#be123c55;--text-primary:#4b1520;--text-secondary:#4b1520;--text-muted:#4b1520;--accent:#be123c;--accent-soft:#be123c;--accent2:#be123c;}
+    html[data-theme="teal"]{--page:#dff5f2;--surface:#f7fffe;--soft:#dff5f2;--glass-edge:#0f766e55;--text-primary:#123d3a;--text-secondary:#123d3a;--text-muted:#123d3a;--accent:#0f766e;--accent-soft:#0f766e;--accent2:#0f766e;}
+    html[data-theme="royal"]{--page:#eee8ff;--surface:#fbf9ff;--soft:#eee8ff;--glass-edge:#6d28d955;--text-primary:#30205d;--text-secondary:#30205d;--text-muted:#30205d;--accent:#6d28d9;--accent-soft:#6d28d9;--accent2:#6d28d9;}
+    html[data-theme="mint"]{--page:#e4f8ef;--surface:#f8fffb;--soft:#e4f8ef;--glass-edge:#10b98155;--text-primary:#164332;--text-secondary:#164332;--text-muted:#164332;--accent:#10b981;--accent-soft:#10b981;--accent2:#10b981;}
+    html[data-theme="sunset"]{--page:#fff0e5;--surface:#fffaf6;--soft:#fff0e5;--glass-edge:#f9731655;--text-primary:#4a2515;--text-secondary:#4a2515;--text-muted:#4a2515;--accent:#f97316;--accent-soft:#f97316;--accent2:#f97316;}
+    html[data-theme="ice"]{--page:#e8f7ff;--surface:#fbfeff;--soft:#e8f7ff;--glass-edge:#0284c755;--text-primary:#12334a;--text-secondary:#12334a;--text-muted:#12334a;--accent:#0284c7;--accent-soft:#0284c7;--accent2:#0284c7;}
+    html[data-theme="graphite"]{--page:#e7e9ed;--surface:#f8f9fb;--soft:#e7e9ed;--glass-edge:#47556955;--text-primary:#252a33;--text-secondary:#252a33;--text-muted:#252a33;--accent:#475569;--accent-soft:#475569;--accent2:#475569;}
+    html[data-theme="coffee"]{--page:#f2e8df;--surface:#fffaf5;--soft:#f2e8df;--glass-edge:#92400e55;--text-primary:#3d2618;--text-secondary:#3d2618;--text-muted:#3d2618;--accent:#92400e;--accent-soft:#92400e;--accent2:#92400e;}
+    html[data-theme="pearl"]{--page:#f4f5f7;--surface:#ffffff;--soft:#f4f5f7;--glass-edge:#64748b55;--text-primary:#303744;--text-secondary:#303744;--text-muted:#303744;--accent:#64748b;--accent-soft:#64748b;--accent2:#64748b;}
     html[data-theme="dark"] { --page:#0e131b; --surface:#171e29; --soft:#212a38; --glass-edge:#313d4f; --text-primary:#f1f5f9; --text-secondary:#aab6c8; --text-muted:#aab6c8; --accent:#7cc4ff; --accent-soft:#2563a8; --accent2:#2563a8; }
     html[data-theme="bright"] { --page:#ffffff; --surface:#ffffff; --soft:#f0f5ff; --glass-edge:#b9ccf5; --text-primary:#0a0a12; --text-secondary:#33334a; --text-muted:#33334a; --accent:#0b57ff; --accent-soft:#7a1fff; --accent2:#7a1fff; }
     html[data-theme="glassy"] { --page:linear-gradient(135deg,#8ec5fc 0%,#c2a7f5 50%,#f7b7d2 100%) fixed; --surface:rgba(255,255,255,.46); --soft:rgba(255,255,255,.55); --glass-edge:rgba(255,255,255,.75); --text-primary:#151530; --text-secondary:#2e2e52; --text-muted:#2e2e52; --accent:#3730a3; --accent-soft:#6d5bd0; --accent2:#6d5bd0; }
@@ -294,6 +309,13 @@
     @keyframes breathe-diary { 0%, 100% { box-shadow: 0 0 4px rgba(250, 204, 21, .35); } 50% { box-shadow: 0 0 24px 6px rgba(250, 204, 21, .95); } }
     html .slot-card.running.diary { border: 2px solid #eab308; animation-name: breathe-diary; }
     .slot-card.running .badge-running::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #5eead4; animation: breathe-dot 2.4s ease-in-out infinite; }
+
+    .theme-select{width:100%;margin-top:8px;cursor:pointer;font-weight:700;}
+    .format-line{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;}
+    .format-line+.format-line{padding-top:9px;border-top:1px solid var(--glass-edge);}
+    .admin-setting-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;}
+    .admin-setting-actions .action-btn{flex:1 1 130px;min-width:0;}
+    @media(max-width:480px){.format-line{gap:8px;}.admin-setting-actions .action-btn{flex:1 1 100%;}}
   </style>
 </head>
 <body>
@@ -406,6 +428,8 @@
       else document.documentElement.setAttribute("data-theme", name);
       try { localStorage.setItem("stt_theme", name); } catch (_) {}
       document.querySelectorAll(".theme-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === name)));
+      const themeSelect = document.getElementById("theme-select");
+      if (themeSelect) themeSelect.value = name;
       const examFrame = document.getElementById("exam-view");
       examFrame?.contentWindow?.postMessage({ type: "stt-theme", theme: name }, "*");
     }
@@ -586,17 +610,32 @@
 
         <div class="settings-item" style="flex-direction:column; align-items:stretch; flex-shrink:0;">
           <span class="settings-item-title">Theme</span>
-          <div class="theme-picker" role="group" aria-label="Choose a theme">
-            <button type="button" class="theme-btn" data-pick="classic" aria-pressed="false" onclick="setTheme('classic')"><i style="background:#245d8f"></i>Classic</button>
-            <button type="button" class="theme-btn" data-pick="dark" aria-pressed="false" onclick="setTheme('dark')"><i style="background:#171e29"></i>Dark</button>
-            <button type="button" class="theme-btn" data-pick="bright" aria-pressed="false" onclick="setTheme('bright')"><i style="background:#0b57ff"></i>Bright</button>
-            <button type="button" class="theme-btn" data-pick="glassy" aria-pressed="false" onclick="setTheme('glassy')"><i style="background:linear-gradient(135deg,#8ec5fc,#f7b7d2)"></i>Glassy</button>
-            <button type="button" class="theme-btn" data-pick="blue" aria-pressed="false" onclick="setTheme('blue')"><i style="background:#1677ff"></i>Blue</button>
-            <button type="button" class="theme-btn" data-pick="green" aria-pressed="false" onclick="setTheme('green')"><i style="background:#1f9d55"></i>Green</button>
-            <button type="button" class="theme-btn" data-pick="pink" aria-pressed="false" onclick="setTheme('pink')"><i style="background:#e0457f"></i>Pink</button>
-            <button type="button" class="theme-btn" data-pick="olive" aria-pressed="false" onclick="setTheme('olive')"><i style="background:#808f24"></i>Olive</button>
-            <button type="button" class="theme-btn" data-pick="orange" aria-pressed="false" onclick="setTheme('orange')"><i style="background:#ea7a0c"></i>Orange</button>
-          </div>
+          <select id="theme-select" class="modal-input theme-select" aria-label="Choose theme" onchange="setTheme(this.value)">
+            <option value="classic">Classic</option>
+            <option value="dark">Dark</option>
+            <option value="bright">Bright</option>
+            <option value="glassy">Glassy</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="pink">Pink</option>
+            <option value="olive">Olive</option>
+            <option value="orange">Orange</option>
+            <option value="midnight">Midnight Navy</option>
+            <option value="aurora">Aurora</option>
+            <option value="lavender">Lavender</option>
+            <option value="cyber">Cyber Neon</option>
+            <option value="minimal">Minimal Slate</option>
+            <option value="sand">Warm Sand</option>
+            <option value="crimson">Crimson</option>
+            <option value="teal">Modern Teal</option>
+            <option value="royal">Royal Purple</option>
+            <option value="mint">Mint Fresh</option>
+            <option value="sunset">Sunset</option>
+            <option value="ice">Arctic Ice</option>
+            <option value="graphite">Graphite</option>
+            <option value="coffee">Coffee</option>
+            <option value="pearl">Pearl White</option>
+          </select>
         </div>
 
         <div class="settings-item">
@@ -615,42 +654,14 @@
           <button type="button" id="locate-teacher-btn" class="action-btn btn-primary" onclick="closeSettings(); showLocateView();">Open</button>
         </div>
 
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">Time Format</span>
-            <span class="settings-item-desc">Switch between 12-hour and 24-hour clock</span>
-          </div>
-          <div class="time-format-toggle" role="group" aria-label="Choose 12 or 24 hour time">
-            <button type="button" id="time-format-12" class="time-format-btn" aria-pressed="true" onclick="setTimeFormat('12')">12h</button>
-            <button type="button" id="time-format-24" class="time-format-btn" aria-pressed="false" onclick="setTimeFormat('24')">24h</button>
-          </div>
+        <div class="settings-item format-settings" style="flex-direction:column;align-items:stretch;">
+          <div class="format-line"><div class="settings-item-info"><span class="settings-item-title">Time &amp; Date Format</span><span class="settings-item-desc">Clock and calendar preferences</span></div></div>
+          <div class="format-line"><span class="settings-item-title">Time Format</span><div class="time-format-toggle" role="group" aria-label="Choose 12 or 24 hour time"><button type="button" id="time-format-12" class="time-format-btn" aria-pressed="true" onclick="setTimeFormat('12')">12h</button><button type="button" id="time-format-24" class="time-format-btn" aria-pressed="false" onclick="setTimeFormat('24')">24h</button></div></div>
+          <div class="format-line"><span class="settings-item-title">Date Format</span><div class="time-format-toggle" role="group" aria-label="Date format"><button type="button" id="cal-ad" class="time-format-btn" onclick="setCalendar('ad')">AD</button><button type="button" id="cal-bs" class="time-format-btn" onclick="setCalendar('bs')">BS</button></div></div>
         </div>
-
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">Date Format</span>
-            <span class="settings-item-desc">English (AD) or Nepali (BS) date</span>
-          </div>
-          <div class="time-format-toggle" role="group" aria-label="Date format">
-            <button type="button" id="cal-ad" class="time-format-btn" onclick="setCalendar('ad')">AD</button>
-            <button type="button" id="cal-bs" class="time-format-btn" onclick="setCalendar('bs')">BS</button>
-          </div>
-        </div>
-
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">School Setup</span>
-            <span class="settings-item-desc">Session and class teachers (admin)</span>
-          </div>
-          <button type="button" class="action-btn btn-primary" onclick="openSchoolSetup()">Edit</button>
-        </div>
-
-        <div class="settings-item">
-          <div class="settings-item-info">
-            <span class="settings-item-title">Admin Edit Periods</span>
-            <span class="settings-item-desc">Edit timetable, subjects &amp; JSON export/import</span>
-          </div>
-          <button type="button" id="edit-periods-btn" class="action-btn btn-primary" style="width:auto; height:auto; padding:7px 13px; margin-left:0;" onclick="closeSettings(); openAdminLogin();" aria-label="Admin edit periods">&#9998; Edit</button>
+        <div class="settings-item admin-settings-group" style="flex-direction:column;align-items:stretch;">
+          <div class="settings-item-info"><span class="settings-item-title">School Administration</span><span class="settings-item-desc">School session, class teachers and timetable management</span></div>
+          <div class="admin-setting-actions"><button type="button" class="action-btn btn-primary" onclick="openSchoolSetup()">School Setup</button><button type="button" id="edit-periods-btn" class="action-btn btn-primary" onclick="closeSettings(); openAdminLogin();" aria-label="Admin edit periods">✎ Edit Periods</button></div>
         </div>
 
         <div class="settings-item">
@@ -839,7 +850,7 @@
     function renderSchoolInfo() {
       document.getElementById("session-label").textContent = sessionName();
       const name = classTeacher(activeClass, activeSection);
-      document.getElementById("class-teacher").textContent = name ? `Class Teacher: ${name}` : "";
+      document.getElementById("class-teacher").textContent = name ? `CT: ${name}` : "";
     }
 
     let setupWanted = false;
@@ -1157,7 +1168,7 @@
         if (!el) return;
         if (closed) { el.innerHTML = `<div class="slot-teacher-center">School closed</div>`; return; }
         const entry = data[idx];
-        const ct = item.kind === "ct_period" ? `<div class="slot-ct-badge-row">${ICONS.ct}<span>Class Teacher</span></div>` : "";
+        const ct = item.kind === "ct_period" ? `<div class="slot-ct-badge-row">${ICONS.ct}<span>CT</span></div>` : "";
         if (entry && (entry.subject || entry.teacher)) {
           el.innerHTML = `${ct}<div class="slot-subject-center">${escapeAttr(entry.subject || "Subject")}</div>${entry.teacher ? `<div class="slot-teacher-center">${escapeAttr(entry.teacher)}</div>` : ""}`;
         } else {
@@ -1512,11 +1523,12 @@
     }
     .btn-row {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      width: 100%;
     }
-    .btn-row .btn { width: 120px; padding: 5px 8px; font-size: 0.74rem; }
+    .btn-row .btn { flex: 1 1 0; min-width: 0; width: auto; padding: 8px 5px; font-size: 0.76rem; }
     .btn-back { background: #334155; color: #f8fafc; margin-top: 8px; padding: 5px 12px; }
     .btn {
       border: 0;
@@ -1571,8 +1583,13 @@
     @keyframes breathe-yellow { 0%, 100% { box-shadow: 0 0 4px rgba(250,204,21,.3); background: rgba(250,204,21,.08); } 50% { box-shadow: 0 0 26px 7px rgba(250,204,21,.85); background: rgba(250,204,21,.3); } }
     @keyframes breathe-red { 0%, 100% { box-shadow: 0 0 4px rgba(239,68,68,.35); background: rgba(239,68,68,.12); } 50% { box-shadow: 0 0 30px 9px rgba(239,68,68,.95); background: rgba(239,68,68,.45); } }
     .stat-box.glow-yellow { border-color: #facc15; animation: breathe-yellow 2s ease-in-out infinite; }
+    .stat-box.glow-yellow.breathing { animation: breathe-yellow 2s ease-in-out infinite; }
+    .stat-box.glow-yellow.paused-static { animation: none !important; background: transparent !important; box-shadow: none !important; border-color: #facc15 !important; }
+    .stat-box.glow-yellow.paused-static .stat-rem { color: #facc15 !important; text-shadow: none !important; }
     .stat-box.glow-red { border-color: #ef4444; animation: breathe-red 1s ease-in-out infinite; }
     .glow-red .stat-rem.done { color: #fff; }
+    @keyframes breathe-orange { 0%,100% { color:#fed7aa; text-shadow:0 0 5px rgba(249,115,22,.55); box-shadow:0 0 7px rgba(249,115,22,.35); background:rgba(249,115,22,.12); } 50% { color:#fff7ed; text-shadow:0 0 18px #fb923c, 0 0 30px rgba(249,115,22,.95); box-shadow:0 0 24px 7px rgba(249,115,22,.85); background:rgba(249,115,22,.32); } }
+    .ends-at.paused { color:#ffedd5 !important; border:1px solid #f97316; border-radius:10px; padding:7px 9px; animation:breathe-orange 1.15s ease-in-out infinite; }
 
     /* Right/Center column: Bigger clock shifted up + Digital clock just under clock */
     .clock-col {
@@ -1712,6 +1729,21 @@
     html[data-theme="pink"] { --bg:#fde8f1; --panel:rgba(255,250,252,.96); --border:#f6bdd6; --text:#45102a; --muted:#713b55; --accent:#b8185f; --live:#0f9488; }
     html[data-theme="olive"] { --bg:#ecedd8; --panel:rgba(251,251,242,.96); --border:#cfd1a5; --text:#2a2d10; --muted:#50532c; --accent:#5d6b14; --live:#0f8d75; }
     html[data-theme="orange"] { --bg:#ffeeda; --panel:rgba(255,251,245,.96); --border:#fbcf9c; --text:#3f2004; --muted:#6e4722; --accent:#b45309; --live:#0f8d75; }
+    html[data-theme="midnight"]{--bg:#101827;--panel:#182438;--border:#8bb8ff55;--text:#dce8f7;--muted:#dce8f7;--accent:#8bb8ff;--live:#8bb8ff;}
+    html[data-theme="aurora"]{--bg:#e0f7f4;--panel:#f5fffd;--border:#0f766e55;--text:#123d3a;--muted:#123d3a;--accent:#0f766e;--live:#0f766e;}
+    html[data-theme="lavender"]{--bg:#f0eaff;--panel:#fcfaff;--border:#7c3aed55;--text:#35245d;--muted:#35245d;--accent:#7c3aed;--live:#7c3aed;}
+    html[data-theme="cyber"]{--bg:#071923;--panel:#102b38;--border:#06b6d455;--text:#e0fbff;--muted:#e0fbff;--accent:#06b6d4;--live:#06b6d4;}
+    html[data-theme="minimal"]{--bg:#eef1f4;--panel:#ffffff;--border:#64748b55;--text:#263445;--muted:#263445;--accent:#64748b;--live:#64748b;}
+    html[data-theme="sand"]{--bg:#f5eadc;--panel:#fffaf3;--border:#b7794b55;--text:#49301e;--muted:#49301e;--accent:#b7794b;--live:#b7794b;}
+    html[data-theme="crimson"]{--bg:#fff0f1;--panel:#fffafa;--border:#be123c55;--text:#4b1520;--muted:#4b1520;--accent:#be123c;--live:#be123c;}
+    html[data-theme="teal"]{--bg:#dff5f2;--panel:#f7fffe;--border:#0f766e55;--text:#123d3a;--muted:#123d3a;--accent:#0f766e;--live:#0f766e;}
+    html[data-theme="royal"]{--bg:#eee8ff;--panel:#fbf9ff;--border:#6d28d955;--text:#30205d;--muted:#30205d;--accent:#6d28d9;--live:#6d28d9;}
+    html[data-theme="mint"]{--bg:#e4f8ef;--panel:#f8fffb;--border:#10b98155;--text:#164332;--muted:#164332;--accent:#10b981;--live:#10b981;}
+    html[data-theme="sunset"]{--bg:#fff0e5;--panel:#fffaf6;--border:#f9731655;--text:#4a2515;--muted:#4a2515;--accent:#f97316;--live:#f97316;}
+    html[data-theme="ice"]{--bg:#e8f7ff;--panel:#fbfeff;--border:#0284c755;--text:#12334a;--muted:#12334a;--accent:#0284c7;--live:#0284c7;}
+    html[data-theme="graphite"]{--bg:#e7e9ed;--panel:#f8f9fb;--border:#47556955;--text:#252a33;--muted:#252a33;--accent:#475569;--live:#475569;}
+    html[data-theme="coffee"]{--bg:#f2e8df;--panel:#fffaf5;--border:#92400e55;--text:#3d2618;--muted:#3d2618;--accent:#92400e;--live:#92400e;}
+    html[data-theme="pearl"]{--bg:#f4f5f7;--panel:#ffffff;--border:#64748b55;--text:#303744;--muted:#303744;--accent:#64748b;--live:#64748b;}
     html[data-theme] body { background:var(--bg); color:var(--text); }
     html[data-theme] .title-box, html[data-theme] .exam-panel, html[data-theme] .digital-card { background:var(--panel); border-color:var(--border); color:var(--text); }
     html[data-theme] .title-box h1, html[data-theme] .exam-panel-title, html[data-theme] .digital-date { color:var(--accent); }
@@ -1764,6 +1796,116 @@
       .big-clock { width:min(65vh, 90%); height:min(65vh, 90%); }
       .exam-panel { grid-column:2; grid-row:3; order:0; border:1px solid var(--border); border-radius:16px; width:100%; }
     }
+  
+    /* Expanded digital clock tile: reserve a wider desktop column and use
+       a fluid three-part layout so time, date and AD/BS remain readable. */
+    @media (min-width: 901px) {
+      .board {
+        grid-template-columns: minmax(190px, 230px) minmax(220px, 1fr) minmax(380px, min(40vw, 500px));
+        gap: clamp(12px, 1.4vw, 22px);
+      }
+      .digital-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 116px;
+        padding: 18px clamp(16px, 1.6vw, 26px);
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
+        align-items: center;
+        column-gap: clamp(12px, 1.3vw, 20px);
+      }
+      .digital-time { font-size: clamp(1.15rem, 2vw, 1.8rem); white-space: nowrap; }
+      .digital-date { min-width: 0; text-align: center; font-size: clamp(.72rem, .9vw, .9rem); line-height: 1.35; overflow-wrap: normal; }
+      .dig-cal { white-space: nowrap; min-height: 38px; padding: 8px 13px; font-size: .72rem; }
+    }
+    @media (min-width: 901px) and (max-width: 1180px) {
+      .board { grid-template-columns: minmax(175px, 205px) minmax(190px, 1fr) minmax(360px, 40vw); gap: 10px; padding: 10px; }
+      .digital-card { min-height: 104px; padding: 14px 12px; column-gap: 10px; }
+      .digital-time { font-size: clamp(1.02rem, 1.7vw, 1.4rem); }
+      .digital-date { font-size: .7rem; }
+      .dig-cal { padding: 7px 10px; font-size: .66rem; }
+    }
+    @media (max-width: 900px) {
+      .digital-card {
+        width: calc(100% - 24px);
+        min-height: 98px;
+        margin: 0 12px;
+        padding: 15px clamp(12px, 3vw, 22px);
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
+        align-items: center;
+        gap: clamp(8px, 2vw, 16px);
+      }
+      .digital-time { font-size: clamp(1.05rem, 4.3vw, 1.6rem); white-space: nowrap; }
+      .digital-date { min-width: 0; text-align: center; font-size: clamp(.66rem, 2.25vw, .86rem); line-height: 1.3; overflow-wrap: anywhere; }
+      .dig-cal { padding: 8px 11px; font-size: .68rem; white-space: nowrap; }
+    }
+    @media (max-width: 520px) {
+      .digital-card {
+        min-height: 102px;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        grid-template-rows: auto auto;
+        row-gap: 8px;
+        column-gap: 10px;
+      }
+      .digital-time { grid-column: 1; grid-row: 1; justify-self: start; }
+      .dig-cal { grid-column: 2; grid-row: 1; justify-self: end; }
+      .digital-date { grid-column: 1 / -1; grid-row: 2; width: 100%; text-align: center; font-size: clamp(.7rem, 3vw, .84rem); }
+    }
+    @media (orientation: landscape) and (max-height: 600px) and (max-width: 900px) {
+      .digital-card { grid-template-columns: max-content minmax(0, 1fr) max-content; min-height: 72px; padding: 9px 14px; }
+      .digital-time { grid-column: auto; grid-row: auto; }
+      .digital-date { grid-column: auto; grid-row: auto; font-size: clamp(.62rem, 1.5vw, .78rem); }
+      .dig-cal { grid-column: auto; grid-row: auto; }
+    }
+
+    /* Clock-only adjustment: center the analog clock against the available screen area. */
+    .clock-col {
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+    }
+    .big-clock {
+      aspect-ratio: 1 / 1;
+      height: auto;
+      max-width: 100%;
+      margin: auto;
+      flex: 0 0 auto;
+    }
+    @media (min-width: 901px) {
+      /* The left timer and right digital tile have different widths; offset the
+         middle-column centre by half that difference to align with viewport centre. */
+      .clock-col {
+        justify-content: center;
+        align-items: center;
+        transform: translateX(calc((clamp(380px, 40vw, 500px) - clamp(190px, 12vw, 230px)) / 2));
+      }
+      .big-clock {
+        width: min(100%, 54vw, calc(100dvh - 190px), 680px);
+      }
+    }
+    @media (max-width: 900px) {
+      .clock-col {
+        justify-content: center;
+        align-items: center;
+        transform: none;
+        margin-inline: auto;
+      }
+      .big-clock {
+        width: min(88vw, 52dvh, 440px);
+      }
+    }
+    @media (max-width: 420px) {
+      .big-clock { width: min(86vw, 46dvh, 340px); }
+    }
+    @media (orientation: landscape) and (max-height: 600px) and (max-width: 900px) {
+      .clock-col { justify-content: center; align-items: center; transform: none; }
+      .big-clock { width: min(48vw, 70dvh, 360px); }
+    }
   </style>
 </head>
 <body>
@@ -1780,16 +1922,12 @@
           <span>Exam Duration Timer</span>
           <button type="button" class="btn btn-fs" onclick="toggleFullScreen()">&#9974; Fullscreen</button>
         </div>
-        <div class="duration-inputs">
-          <label class="dur-field">Hr <input placeholder="--" type="number" id="dur-hr" min="0" max="12" /></label>
-          <label class="dur-field">Min <input placeholder="--" type="number" id="dur-min" min="0" max="59" /></label>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-start" onclick="startExam()">Start</button>
-          <button type="button" class="btn btn-pause" onclick="pauseExam()">Pause</button>
-          <button type="button" class="btn btn-reset" onclick="resetExam()">Reset</button>
-        </div>
         <div class="stats">
+          <div class="ends-at" id="ends-at" aria-live="polite"></div>
+          <div class="stat-box">
+            <div class="stat-label">Remaining</div>
+            <div class="stat-val stat-rem" id="stat-remaining">--:--:--</div>
+          </div>
           <div class="stat-box">
             <div class="stat-label">Duration</div>
             <div class="stat-val stat-dur" id="stat-duration">--:--:--</div>
@@ -1798,11 +1936,15 @@
             <div class="stat-label">Elapsed</div>
             <div class="stat-val stat-ela" id="stat-elapsed">--:--:--</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Remaining</div>
-            <div class="stat-val stat-rem" id="stat-remaining">--:--:--</div>
-          </div>
-          <div class="ends-at" id="ends-at" aria-live="polite"></div>
+        </div>
+        <div class="duration-inputs">
+          <label class="dur-field">Hr <input placeholder="--" type="number" id="dur-hr" min="0" max="12" /></label>
+          <label class="dur-field">Min <input placeholder="--" type="number" id="dur-min" min="0" max="59" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-start" onclick="startExam()">Start</button>
+          <button type="button" class="btn btn-pause" onclick="pauseExam()">Pause</button>
+          <button type="button" class="btn btn-reset" onclick="resetExam()">Reset</button>
         </div>
       </div>
     </div>
@@ -1898,9 +2040,11 @@
     function updateEndsAt() {
       const el = document.getElementById('ends-at');
       const rem = durationSec - elapsedSec;
+      const paused = durationSec > 0 && !running && elapsedSec > 0 && rem > 0;
+      el.classList.toggle('paused', paused);
       el.textContent = !durationSec || (!running && !elapsedSec) ? ''
         : rem <= 0 ? 'Time is up'
-        : !running ? 'Paused'
+        : paused ? 'PAUSED'
         : 'Exam ends at ' + new Date(Date.now() + rem * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     }
 
@@ -1912,11 +2056,14 @@
       const remEl = document.getElementById('stat-remaining');
       remEl.textContent = set ? fmtHMS(rem) : '--:--:--';
       const started = set && (running || elapsedSec > 0);
-      const red = started && rem <= 10;
-      const yellow = started && !red && rem <= 300;
+      const paused = started && !running && rem > 0;
+      const red = started && running && rem <= 10;
+      const yellow = started && !red && (rem <= 300 || paused);
       remEl.classList.toggle('warn', yellow);
       remEl.classList.toggle('done', red);
       remEl.parentElement.classList.toggle('glow-yellow', yellow);
+      remEl.parentElement.classList.toggle('breathing', running && yellow);
+      remEl.parentElement.classList.toggle('paused-static', paused && yellow);
       remEl.parentElement.classList.toggle('glow-red', red);
       if (running && !bellRung && rem > 0 && rem <= 300) { bellRung = true; ringBell(2); }
     }
@@ -1930,9 +2077,10 @@
         running = true;
         lastTick = Date.now();
         updateTimerUI();
+        updateEndsAt();
       }
     }
-    function pauseExam() { running = false; }
+    function pauseExam() { running = false; updateTimerUI(); updateEndsAt(); }
     function resetExam() {
       running = false;
       stopBell();
@@ -1940,6 +2088,7 @@
       durationSec = readInputs();
       elapsedSec = 0;
       updateTimerUI();
+      updateEndsAt();
     }
     document.getElementById('dur-hr').addEventListener('change', () => { if (!running && elapsedSec === 0) resetExam(); });
     document.getElementById('dur-min').addEventListener('change', () => { if (!running && elapsedSec === 0) resetExam(); });
