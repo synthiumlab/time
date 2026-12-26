@@ -1431,7 +1431,7 @@
       width: 100vw;
       padding: 12px 16px;
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) 270px;
+      grid-template-columns: 300px minmax(0, 1fr) 270px;
       gap: 20px;
       align-items: stretch;
     }
@@ -1511,11 +1511,12 @@
     }
     .btn-row {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       gap: 6px;
+      width: 100%;
     }
-    .btn-row .btn { width: 120px; padding: 5px 8px; font-size: 0.74rem; }
+    .btn-row .btn { flex: 1 1 0; min-width: 0; width: auto; padding: 8px 5px; font-size: 0.74rem; }
     .btn-back { background: #334155; color: #f8fafc; margin-top: 8px; padding: 5px 12px; }
     .btn {
       border: 0;
@@ -1535,11 +1536,11 @@
       padding: 5px 10px;
       font-size: 0.75rem;
     }
-    /* Vertical stacked stats */
+    /* Exam indicators stay at the top, before duration inputs and controls */
     .stats {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .stat-box {
       background: rgba(15, 23, 42, 0.78);
@@ -1569,8 +1570,14 @@
     .stat-rem.done { color: var(--danger); }
     @keyframes breathe-yellow { 0%, 100% { box-shadow: 0 0 4px rgba(250,204,21,.3); background: rgba(250,204,21,.08); } 50% { box-shadow: 0 0 26px 7px rgba(250,204,21,.85); background: rgba(250,204,21,.3); } }
     @keyframes breathe-red { 0%, 100% { box-shadow: 0 0 4px rgba(239,68,68,.35); background: rgba(239,68,68,.12); } 50% { box-shadow: 0 0 30px 9px rgba(239,68,68,.95); background: rgba(239,68,68,.45); } }
-    .stat-box.glow-yellow { border-color: #facc15; animation: breathe-yellow 2s ease-in-out infinite; }
+    .stat-box.glow-yellow { border-color: #facc15; box-shadow: 0 0 10px rgba(250,204,21,.42); background: rgba(250,204,21,.10); }
+    .stat-box.glow-yellow.breathing { animation: breathe-yellow 2s ease-in-out infinite; }
+    /* While paused, Remaining is plain yellow: no glow, shadow, or animation. */
+    .stat-box.glow-yellow.paused-static { animation: none !important; background: transparent !important; box-shadow: none !important; border-color: #facc15 !important; }
+    .stat-box.glow-yellow.paused-static .stat-rem { color: #facc15 !important; text-shadow: none !important; }
     .stat-box.glow-red { border-color: #ef4444; animation: breathe-red 1s ease-in-out infinite; }
+    @keyframes breathe-orange { 0%, 100% { color: #fed7aa; text-shadow: 0 0 5px rgba(249,115,22,.55); box-shadow: 0 0 7px rgba(249,115,22,.35); background: rgba(249,115,22,.12); } 50% { color: #fff7ed; text-shadow: 0 0 18px #fb923c, 0 0 30px rgba(249,115,22,.95); box-shadow: 0 0 24px 7px rgba(249,115,22,.85); background: rgba(249,115,22,.32); } }
+    .ends-at.paused { color: #ffedd5; border-color: #f97316; animation: breathe-orange 1.15s ease-in-out infinite; }
     .glow-red .stat-rem.done { color: #fff; }
 
     /* Right/Center column: Bigger clock shifted up + Digital clock just under clock */
@@ -1585,8 +1592,8 @@
     }
     .big-clock {
       position: relative;
-      width: min(calc(100dvh - 34px), calc(100vw - 576px));
-      height: min(calc(100dvh - 34px), calc(100vw - 576px));
+      width: min(calc(100dvh - 34px), calc(100vw - 646px));
+      height: min(calc(100dvh - 34px), calc(100vw - 646px));
       container-type: inline-size;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 75%);
@@ -1653,6 +1660,10 @@
       grid-row: 1;
       align-self: start;
       container-type: inline-size;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
       background: var(--panel);
       border: 1.5px solid var(--border);
       border-radius: 18px;
@@ -1662,23 +1673,29 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
     .digital-time {
-      font-size: 15cqw;
+      flex: 0 0 auto;
+      font-size: clamp(1rem, 2.05vw, 1.55rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--text);
       line-height: 1.1;
     }
-    .dig-cal { margin-top: 6px; background: transparent; border: 1px solid var(--border); border-radius: 999px; color: #94a3b8; font-size: 0.68rem; font-weight: 800; padding: 2px 10px; cursor: pointer; }
+    .dig-cal { flex: 0 0 auto; margin: 0; background: transparent; border: 1px solid var(--border); border-radius: 999px; color: #94a3b8; font-size: 0.65rem; font-weight: 800; padding: 4px 7px; cursor: pointer; }
     .dig-sec { font-size: 0.68em; color: var(--live); margin-left: 0.04em; }
     .dig-ap { font-size: 0.42em; color: var(--muted, #94a3b8); margin-left: 0.3em; }
-    .ends-at { min-height: 1.2em; text-align: center; font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+    .ends-at { min-height: 1.2em; text-align: center; font-size: 0.9rem; line-height: 1.25; font-weight: 800; color: var(--accent); background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 10px; padding: 7px 8px; }
+    .stats .stat-box { padding: 7px 9px; }
+    .stats .stat-val { font-size: clamp(1rem, 1.35vw, 1.2rem); }
     .digital-date {
-      font-size: 6cqw;
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: clamp(0.58rem, 0.82vw, 0.76rem);
       font-weight: 700;
       color: var(--accent);
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+      text-align: center;
     }
 
     @media (max-width: 900px) {
@@ -1707,7 +1724,10 @@
       .title-box p { grid-column: 2; grid-row: 2; font-size: 0.72rem; margin: 0; }
       .title-box .btn-back { grid-column: 1; grid-row: 1 / 3; margin: 0; justify-self: start; }
       .clock-col, .digital-card { grid-column: 1; grid-row: auto; }
-      .digital-card { order: -2; justify-self: end; width: min(64vw, 280px); margin-right: 10px; padding: 8px; }
+      .digital-card { order: -2; justify-self: stretch; width: calc(100% - 20px); margin: 0 10px; padding: 9px 10px; gap: 8px; }
+      .digital-time { font-size: clamp(1rem, 4.2vw, 1.45rem); }
+      .digital-date { font-size: clamp(0.58rem, 2.35vw, 0.76rem); }
+      .dig-cal { font-size: 0.62rem; padding: 4px 6px; }
       .clock-col { order: -1; padding: 0 12px; }
       .big-clock { width: min(90vw, 560px); height: min(90vw, 560px); }
       .exam-panel {
@@ -1717,9 +1737,75 @@
       }
       .duration-inputs { justify-content: center; }
       .btn-row { flex-direction: row; }
-      .btn-row .btn { flex: 1; width: auto; padding: 10px 4px; font-size: 0.85rem; }
+      .btn-row .btn { flex: 1 1 0; width: auto; padding: 10px 4px; font-size: 0.85rem; }
+      .stats .stat-box { padding: 8px 10px; }
+      .stats .stat-val { font-size: 1.1rem; }
     }
-  </style>
+  
+    /* Digital clock tile: expanded space with fluid sizing across screen widths. */
+    .board {
+      grid-template-columns: minmax(260px, 300px) minmax(220px, 1fr) clamp(320px, 30vw, 470px);
+      gap: clamp(10px, 1.25vw, 20px);
+    }
+    .digital-card {
+      width: 100%;
+      min-width: 0;
+      min-height: 116px;
+      padding: 20px clamp(18px, 1.8vw, 28px);
+      gap: clamp(12px, 1.35vw, 22px);
+      flex-wrap: nowrap;
+      box-sizing: border-box;
+      justify-content: space-around;
+    }
+    .digital-time {
+      font-size: clamp(1.2rem, 2.35vw, 2rem);
+      flex: 0 0 auto;
+    }
+    .digital-date {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: clamp(0.72rem, 0.98vw, 0.94rem);
+      white-space: normal;
+      line-height: 1.4;
+      overflow-wrap: normal;
+    }
+    .dig-cal {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.76rem;
+      flex: 0 0 auto;
+    }
+    /* Medium desktop / compact laptop: preserve three columns without clipping. */
+    @media (min-width: 901px) and (max-width: 1250px) {
+      .board { grid-template-columns: minmax(235px, 265px) minmax(190px, 1fr) clamp(300px, 32vw, 380px); gap: 10px; padding: 10px; }
+      .digital-card { min-height: 104px; padding: 15px 14px; gap: 10px; }
+      .digital-time { font-size: clamp(1.05rem, 1.75vw, 1.5rem); }
+      .digital-date { font-size: clamp(0.66rem, 0.86vw, 0.82rem); }
+      .dig-cal { padding: 7px 10px; }
+    }
+    @media (max-width: 900px) {
+      .digital-card {
+        width: calc(100% - 20px);
+        min-height: 94px;
+        margin: 0 10px;
+        padding: 16px clamp(12px, 3vw, 22px);
+        gap: clamp(9px, 2.2vw, 16px);
+      }
+      .digital-time { font-size: clamp(1.08rem, 4.8vw, 1.75rem); }
+      .digital-date { font-size: clamp(0.7rem, 2.65vw, 0.94rem); }
+      .dig-cal { min-height: 40px; padding: 8px 12px; }
+    }
+    @media (max-width: 420px) {
+      .digital-card { min-height: 100px; flex-wrap: wrap; justify-content: center; row-gap: 9px; }
+      .digital-time { flex: 0 0 auto; }
+      .digital-date { flex: 1 1 100%; order: 3; text-align: center; }
+      .dig-cal { margin-left: auto; }
+    }
+    @media (orientation: landscape) and (max-height: 600px) and (min-width: 901px) {
+      .board { padding: 8px 12px; gap: 10px; grid-template-columns: minmax(235px, 265px) minmax(190px, 1fr) clamp(300px, 31vw, 390px); }
+      .digital-card { min-height: 88px; padding: 12px 14px; }
+    }
+</style>
 </head>
 <body>
   <div class="board">
@@ -1735,16 +1821,12 @@
           <span>Exam Duration Timer</span>
           <button type="button" class="btn btn-fs" onclick="toggleFullScreen()">&#9974; Fullscreen</button>
         </div>
-        <div class="duration-inputs">
-          <label class="dur-field">Hr <input placeholder="--" type="number" id="dur-hr" min="0" max="12" /></label>
-          <label class="dur-field">Min <input placeholder="--" type="number" id="dur-min" min="0" max="59" /></label>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-start" onclick="startExam()">Start</button>
-          <button type="button" class="btn btn-pause" onclick="pauseExam()">Pause</button>
-          <button type="button" class="btn btn-reset" onclick="resetExam()">Reset</button>
-        </div>
         <div class="stats">
+          <div class="ends-at" id="ends-at" aria-live="polite">Exam end notification will appear here</div>
+          <div class="stat-box">
+            <div class="stat-label">Remaining</div>
+            <div class="stat-val stat-rem" id="stat-remaining">--:--:--</div>
+          </div>
           <div class="stat-box">
             <div class="stat-label">Duration</div>
             <div class="stat-val stat-dur" id="stat-duration">--:--:--</div>
@@ -1753,11 +1835,15 @@
             <div class="stat-label">Elapsed</div>
             <div class="stat-val stat-ela" id="stat-elapsed">--:--:--</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Remaining</div>
-            <div class="stat-val stat-rem" id="stat-remaining">--:--:--</div>
-          </div>
-          <div class="ends-at" id="ends-at" aria-live="polite"></div>
+        </div>
+        <div class="duration-inputs">
+          <label class="dur-field">Hr <input placeholder="--" type="number" id="dur-hr" min="0" max="12" /></label>
+          <label class="dur-field">Min <input placeholder="--" type="number" id="dur-min" min="0" max="59" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-start" onclick="startExam()">Start</button>
+          <button type="button" class="btn btn-pause" onclick="pauseExam()">Pause</button>
+          <button type="button" class="btn btn-reset" onclick="resetExam()">Reset</button>
         </div>
       </div>
     </div>
@@ -1844,9 +1930,11 @@
     function updateEndsAt() {
       const el = document.getElementById('ends-at');
       const rem = durationSec - elapsedSec;
+      const paused = durationSec > 0 && !running && elapsedSec > 0 && rem > 0;
+      el.classList.toggle('paused', paused);
       el.textContent = !durationSec || (!running && !elapsedSec) ? ''
         : rem <= 0 ? 'Time is up'
-        : !running ? 'Paused'
+        : paused ? 'Paused'
         : 'Exam ends at ' + new Date(Date.now() + rem * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     }
 
@@ -1859,11 +1947,14 @@
       remEl.textContent = set ? fmtHMS(rem) : '--:--:--';
       const started = set && (running || elapsedSec > 0);
       const red = started && rem <= 10;
-      const yellow = started && !red && rem <= 300;
+      const paused = started && !running && rem > 0;
+      const yellow = started && !red && (rem <= 300 || paused);
       remEl.classList.toggle('warn', yellow);
       remEl.classList.toggle('done', red);
       remEl.parentElement.classList.toggle('glow-yellow', yellow);
-      remEl.parentElement.classList.toggle('glow-red', red);
+      remEl.parentElement.classList.toggle('breathing', running && yellow);
+      remEl.parentElement.classList.toggle('paused-static', paused && yellow);
+      remEl.parentElement.classList.toggle('glow-red', red && running);
       if (running && !bellRung && rem > 0 && rem <= 300) { bellRung = true; ringBell(2); }
     }
 
@@ -1922,7 +2013,7 @@
       const parts = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).match(/^([0-9]+:[0-9]+):([0-9]+)[^A-Za-z]*([A-Za-z]+)$/);
       document.getElementById('dig-time').innerHTML = parts[1] + '<span class="dig-sec">:' + parts[2] + '</span><span class="dig-ap">' + parts[3] + '</span>';
       const small = window.innerWidth <= 900; // shorter date so it stays readable on phones
-      document.getElementById('dig-date').textContent = parent.formatSchoolDate(now, small ? 'short' : 'long');
+      document.getElementById('dig-date').textContent = parent.formatSchoolDate(now, 'long');
       document.getElementById('dig-cal').textContent = parent.calendarMode === 'bs' ? 'BS ⇄ AD' : 'AD ⇄ BS';
 
       if (running) {
